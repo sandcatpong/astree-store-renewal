@@ -401,7 +401,9 @@
         const p = getProduct(sku);
         const card = $(`[data-sku-card="${sku}"]`, grid);
         const c = p.colors[idx];
-        $(".card-media img", card).src = c.img;
+        const cardImg = $(".card-media img", card);
+        cardImg.src = c.img;
+        cardImg.alt = `${p.name} - ${c.name}`;
         $(".card-active-color", card).textContent = c.name;
         $$("[data-card-swatch]", card).forEach((d, i) => d.classList.toggle("active", i === idx));
       });
