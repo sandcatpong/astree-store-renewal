@@ -10,6 +10,7 @@
 
   const GROUP_MAP = {
     apparel_group: ["top", "shorts", "skort", "tracksuit", "outer"],
+    bottom_group: ["shorts", "skort"],
     outerwear_group: ["tracksuit", "outer"],
     bags_group: ["backpack", "crossbag"],
     cases_group: ["hardcase", "softcase"],
@@ -17,9 +18,14 @@
   };
 
   const GROUP_LABEL = {
-    all: "2026/27 전체상품 (26종)",
-    apparel_group: "탁구의류 전체 (12종)",
+    all: "2026/27 전체상품 (30종)",
+    top: "유니폼 상의 (7종 · 프로 5종 + 베이직 2종)",
+    bottom_group: "유니폼 하의 전체 (4종 · 반바지 · 스커트)",
+    shorts: "유니폼 하의 — 반바지 (2종)",
+    skort: "유니폼 하의 — 스커트 (2종)",
+    apparel_group: "유니폼 · 트레이닝 · 아우터 전체 (14종)",
     outerwear_group: "트레이닝복 · 자켓 · 후리스 (3종)",
+    shoes: "탁구화 전체 (4종)",
     bags_group: "백팩 · 크로스백 (4종)",
     cases_group: "4각 하드케이스 · 조롱박 천케이스 (8종)",
     gear_group: "가방 · 라켓케이스 전체 (12종)"
@@ -195,8 +201,10 @@
     $$(".nav-trigger").forEach((btn) => btn.classList.remove("active"));
     const direct = $(`.nav-trigger[data-nav-filter="${catId}"]`);
     if (direct) { direct.classList.add("active"); return; }
-    if (GROUP_MAP.apparel_group.includes(catId) || catId === "outerwear_group") {
-      $(`.nav-trigger[data-nav-filter="apparel_group"]`)?.classList.add("active");
+    if (GROUP_MAP.bottom_group.includes(catId)) {
+      $(`.nav-trigger[data-nav-filter="bottom_group"]`)?.classList.add("active");
+    } else if (GROUP_MAP.outerwear_group.includes(catId)) {
+      $(`.nav-trigger[data-nav-filter="outerwear_group"]`)?.classList.add("active");
     } else if (GROUP_MAP.gear_group.includes(catId) || catId === "bags_group" || catId === "cases_group") {
       $(`.nav-trigger[data-nav-filter="gear_group"]`)?.classList.add("active");
     }
@@ -402,7 +410,7 @@
   function renderCatTabs() {
     const container = $("#catTabs");
     container.innerHTML = DATA.categories.map((c) => `
-      <button type="button" class="cat-tab ${state.category === c.id ? "active" : ""}" data-tab-cat="${c.id}">
+      <button type="button" class="cat-tab ${c.sub ? "sub-tab" : ""} ${state.category === c.id ? "active" : ""}" data-tab-cat="${c.id}">
         ${c.short}<span class="cnt">${c.count}</span>
       </button>
     `).join("");
@@ -448,7 +456,7 @@
     else if (state.sort === "price-desc") list.sort((a, b) => b.price - a.price);
 
     const catObj = DATA.categories.find((c) => c.id === state.category);
-    let heading = GROUP_LABEL[state.category] || (catObj ? `${catObj.name} (${catObj.count}종)` : "2026/27 전체상품 (26종)");
+    let heading = GROUP_LABEL[state.category] || (catObj ? `${catObj.name} (${catObj.count}종)` : "2026/27 전체상품 (30종)");
     if (state.query) heading = `'${state.query}' 검색 결과`;
     $("#catalogHeading").textContent = heading;
     $("#resultCount").innerHTML = `총 <strong>${list.length}</strong>개 상품`;
@@ -457,7 +465,7 @@
     if (list.length === 0) {
       grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:50px 20px;background:#f5f7fa;border-radius:14px;">
         <p style="font-weight:800;margin:0 0 12px;">조건에 맞는 상품이 없습니다.</p>
-        <button type="button" class="btn-primary" id="resetFiltersBtn">전체 26종 보기</button>
+        <button type="button" class="btn-primary" id="resetFiltersBtn">전체 30종 보기</button>
       </div>`;
       $("#resetFiltersBtn").addEventListener("click", () => {
         state.category = "all"; state.grade = "all"; state.query = "";
@@ -522,8 +530,9 @@
     const points = Math.round(totalPrice * 0.01);
 
     const allThumbs = [
-      ...p.colors.map((c, idx) => ({ img: c.img, label: c.name, colorIdx: idx })),
-      ...(p.gallery || []).map((g) => ({ img: g.img, label: g.label, colorIdx: null }))
+      ...p.colors.map((c, idx) => ({ img: c.img, label: c.name, colorIdx: idx, isModel: false })),
+      ...(p.modelFit ? [{ img: p.modelFit.img, label: "남·여 실사 착용 컷", colorIdx: null, isModel: true }] : []),
+      ...(p.gallery || []).map((g) => ({ img: g.img, label: g.label, colorIdx: null, isModel: false }))
     ];
 
     const sizeChart = DATA.sizeCharts[p.sizeType];
@@ -534,12 +543,16 @@
       ...p.colors.map((c) => ({ label: `옵션 컬러 — ${c.name}`, img: c.img }))
     ];
 
+    const isBottomSub = p.category === "shorts" || p.category === "skort";
+    const subCatText = p.category === "shorts" ? "반바지" : p.category === "skort" ? "스커트" : p.categoryLabel;
+
     $("#detailContainer").innerHTML = `
       <div class="breadcrumb-bar">
         <div class="breadcrumb-links">
           <button type="button" id="pdpGoHome">홈</button>
           <span>›</span>
-          <button type="button" id="pdpGoCat">${p.categoryLabel}</button>
+          ${isBottomSub ? `<button type="button" id="pdpGoParent">유니폼 하의</button><span>›</span>` : ""}
+          <button type="button" id="pdpGoCat">${subCatText}</button>
           <span>›</span>
           <strong style="color:#0b172a;">${p.name}</strong>
         </div>
@@ -555,7 +568,8 @@
           <div class="pdp-thumbs" id="pdpThumbs">
             ${allThumbs.map((t, i) => `
               <button type="button" class="pdp-thumb ${t.colorIdx === state.pdpColorIdx ? "active" : ""}" data-pdp-thumb="${i}" title="${t.label}">
-                <img src="${t.img}" alt="${t.label}" />
+                <img src="${t.img}" alt="${t.label}" style="${t.isModel ? "object-fit:cover;" : ""}" />
+                ${t.isModel ? `<span class="pdp-thumb-tag">실사착용</span>` : ""}
               </button>
             `).join("")}
           </div>
@@ -642,6 +656,7 @@
       <div class="pdp-detail-body">
         <div class="pdp-anchor-bar">
           <button type="button" class="pdp-anchor-btn active" data-pdp-scroll="seDetailInfo">상세정보</button>
+          ${p.modelFit ? `<button type="button" class="pdp-anchor-btn" data-pdp-scroll="seModelFit">남·여 실사 착용 컷</button>` : ""}
           <button type="button" class="pdp-anchor-btn" data-pdp-scroll="seSizeInfo">사이즈·소재</button>
           <button type="button" class="pdp-anchor-btn" data-pdp-scroll="seClubInfo">단체복·배송안내</button>
         </div>
@@ -649,7 +664,7 @@
         <div id="seDetailInfo" class="se-brand-header">
           <div class="sub">ASTREE 2026 / 27 OFFICIAL SMART STORE</div>
           <h3>${p.name}</h3>
-          <p>애즈트리 본사 직영 정품 · 화이트·베이지 0% 브라이트 코트 시스템 · 5만원 이상 무료배송</p>
+          <p>애즈트리 본사 직영 정품 · 2026/27 마스터 카달록 정식 라인업 · 5만원 이상 무료배송</p>
         </div>
 
         <div class="se-block">
@@ -658,6 +673,22 @@
             ${p.features.map((f, idx) => `<li class="se-feature-item"><span style="color:#0091ca;margin-right:6px;">0${idx + 1}.</span>${f}</li>`).join("")}
           </ul>
         </div>
+
+        ${p.modelFit ? `
+        <div id="seModelFit" class="se-block">
+          <h4 class="se-block-title">${p.modelFit.title || "남·여 모델 실사 착용 컷 (LOOKBOOK FIT)"}</h4>
+          <figure class="se-lookbook-card" style="margin:0;">
+            <div class="se-lookbook-media">
+              <img src="${p.modelFit.img}" alt="${p.name} 남·여 모델 실사 착용 이미지" loading="lazy" />
+              <span class="se-lookbook-badge">REAL MODEL FIT · 코트 실사 착용</span>
+            </div>
+            <figcaption class="se-lookbook-foot">
+              <strong>${p.modelFit.headline || `${p.name} 실제 코트 착용 실루엣`}</strong>
+              <span>${p.modelFit.caption}</span>
+            </figcaption>
+          </figure>
+        </div>
+        ` : ""}
 
         <div class="se-block">
           <h4 class="se-block-title">제품 스튜디오 상세 컷</h4>
@@ -720,6 +751,9 @@
       if (history.length > 1) history.back();
       else navigateToHome({ top: true });
     });
+    if ($("#pdpGoParent")) {
+      $("#pdpGoParent").addEventListener("click", () => navigateToHome({ category: "bottom_group", scrollId: "catalogSection" }));
+    }
     $("#pdpGoCat").addEventListener("click", () => {
       const targetCat = DATA.categories.some((c) => c.id === p.category) ? p.category : "all";
       navigateToHome({ category: targetCat, scrollId: "catalogSection" });
@@ -731,6 +765,8 @@
       const lineTotal = p.price * state.pdpQty;
       const img = $("#pdpMainImg");
       img.src = c.img;
+      img.style.objectFit = "contain";
+      img.style.padding = "10px";
       img.alt = `${p.name} - ${c.name}`;
       $("#pdpSelLabel").textContent = `${c.name} / ${s}`;
       $("#pdpQtyVal").textContent = state.pdpQty;
@@ -757,7 +793,15 @@
       btn.addEventListener("click", () => {
         const idx = Number(btn.dataset.pdpThumb);
         const t = allThumbs[idx];
-        $("#pdpMainImg").src = t.img;
+        const mainImg = $("#pdpMainImg");
+        mainImg.src = t.img;
+        if (t.isModel) {
+          mainImg.style.objectFit = "cover";
+          mainImg.style.padding = "0";
+        } else {
+          mainImg.style.objectFit = "contain";
+          mainImg.style.padding = "10px";
+        }
         if (t.colorIdx !== null) {
           state.pdpColorIdx = t.colorIdx;
           $("#pdpColorSelect").value = String(t.colorIdx);
@@ -862,14 +906,15 @@
   // ---------- 11. Mobile Drawer (NO Prices!) ----------
   function initMobileMenu() {
     $("#mobileMenuBody").innerHTML = `
-      <button type="button" class="dd-link cat-all" data-nav-filter="all">전체상품 보기</button>
-      <button type="button" class="dd-link" data-nav-filter="top">탁구 상의</button>
-      <button type="button" class="dd-link" data-nav-filter="shorts">반바지</button>
-      <button type="button" class="dd-link" data-nav-filter="skort">탁구 치마 (이너내장)</button>
-      <button type="button" class="dd-link" data-nav-filter="outerwear_group">트레이닝복 · 자켓 · 후리스</button>
-      <button type="button" class="dd-link" data-nav-filter="shoes">탁구화</button>
-      <button type="button" class="dd-link" data-nav-filter="bags_group">백팩 · 크로스백</button>
-      <button type="button" class="dd-link" data-nav-filter="cases_group">4각 하드케이스 · 천케이스</button>
+      <button type="button" class="dd-link cat-all" data-nav-filter="all">전체상품 보기 (30종)</button>
+      <button type="button" class="dd-link cat-all" data-nav-filter="top">유니폼 상의 (7종)</button>
+      <button type="button" class="dd-link cat-all" data-nav-filter="bottom_group">유니폼 하의 전체 (4종)</button>
+      <button type="button" class="dd-link" style="padding-left:22px;" data-nav-filter="shorts">└ 반바지 (2종)</button>
+      <button type="button" class="dd-link" style="padding-left:22px;" data-nav-filter="skort">└ 스커트 (2종 · 이너내장)</button>
+      <button type="button" class="dd-link" data-nav-filter="outerwear_group">트레이닝·아우터 (3종)</button>
+      <button type="button" class="dd-link" data-nav-filter="shoes">탁구화 (4종)</button>
+      <button type="button" class="dd-link" data-nav-filter="bags_group">백팩 · 크로스백 (4종)</button>
+      <button type="button" class="dd-link" data-nav-filter="cases_group">4각 하드케이스 · 천케이스 (8종)</button>
       <hr style="border:none;border-top:1px solid #e2e8f0;margin:8px 0;" />
       <button type="button" class="dd-link cat-all" data-go-sku="AST-BLD-MARU">애즈트리 마루 Sensitive 라켓</button>
       <button type="button" class="dd-link cat-all" data-scroll="clubSection">클럽 단체복 전용관 (8벌↑)</button>

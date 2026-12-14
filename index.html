@@ -15,8 +15,8 @@
   <div class="utility-bar">
     <div class="container utility-inner">
       <div class="utility-left">
-        <span class="preview-pill">스마트스토어 100% 실구현판 v3</span>
-        <span>smartstore.naver.com/astree · 실제 업로드 가능 요소만 반영</span>
+        <span class="preview-pill">스마트스토어 100% 실구현판 v4</span>
+        <span>smartstore.naver.com/astree · 2026/27 마스터 카달록 전제품 30종 반영</span>
       </div>
       <div class="utility-right">
         <span><strong>8벌↑</strong> 클럽 단체복 등판 2단 마킹 무상</span>
@@ -51,7 +51,7 @@
       <!-- Store Search Bar -->
       <div class="search-wrap">
         <div class="search-box">
-          <input type="text" id="globalSearch" placeholder="스토어 내 상품 검색 (상의, 탁구화, 하드케이스, 마루...)" autocomplete="off" />
+          <input type="text" id="globalSearch" placeholder="스토어 내 상품 검색 (유니폼 상의, 반바지, 스커트, 기본티, 탁구화...)" autocomplete="off" />
           <button type="button" class="search-clear" id="searchClearBtn" aria-label="검색어 지우기">&times;</button>
           <button type="button" class="search-btn" id="searchSubmitBtn" aria-label="검색">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
@@ -81,17 +81,16 @@
             <button type="button" class="nav-trigger active" data-nav-filter="all">전체상품</button>
           </li>
 
-          <!-- Dropdown 1: 탁구의류 (NO prices, clicking item -> dedicated Detail Page!) -->
+          <!-- Dropdown 1: 유니폼 상의 (7종 · 프로 4색 5종 + 베이직 기본티 2종, NO prices!) -->
           <li class="nav-item has-dd">
-            <button type="button" class="nav-trigger" data-nav-filter="apparel_group">
-              탁구의류
+            <button type="button" class="nav-trigger" data-nav-filter="top">
+              유니폼 상의
               <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="ss-dropdown wide">
               <div>
-                <div class="dd-group-title">탁구 상의 · 경기복</div>
+                <div class="dd-group-title">프로 4색 경기복 (5종)</div>
                 <ul class="dd-list">
-                  <li><button type="button" class="dd-link cat-all" data-nav-filter="top">탁구 상의 전체<span class="dd-arrow">→</span></button></li>
                   <li><button type="button" class="dd-link" data-go-sku="AST-TOP-01">시그니처 5-BAR 프로 저지</button></li>
                   <li><button type="button" class="dd-link" data-go-sku="AST-TOP-02">소닉 프리즘 크로스오버-V</button></li>
                   <li><button type="button" class="dd-link" data-go-sku="AST-TOP-03">오로라 웨이브 키홀 V-노치</button></li>
@@ -100,44 +99,92 @@
                 </ul>
               </div>
               <div>
-                <div class="dd-group-title">하의 · 치마 · 아우터</div>
+                <div class="dd-group-title">베이직 코트 기본티 (2종 · NEW)</div>
                 <ul class="dd-list">
-                  <li><button type="button" class="dd-link cat-all" data-nav-filter="shorts">반바지 전체<span class="dd-arrow">→</span></button></li>
-                  <li><button type="button" class="dd-link" data-go-sku="AST-SHT-01">네온 스플릿 프로 쇼츠</button></li>
-                  <li><button type="button" class="dd-link" data-go-sku="AST-SHT-02">네온 엣지 클럽 쇼츠</button></li>
-                  <li><button type="button" class="dd-link cat-all" data-nav-filter="skort">탁구 치마 (이너내장)<span class="dd-arrow">→</span></button></li>
-                  <li><button type="button" class="dd-link cat-all" data-nav-filter="outerwear_group">트레이닝복 · 자켓 · 후리스<span class="dd-arrow">→</span></button></li>
-                  <li><button type="button" class="dd-link" data-go-sku="AST-TRK-01">아레나 프로 웜업 트랙수트</button></li>
+                  <li><button type="button" class="dd-link" data-go-sku="AST-TOP-06">에센셜 코트 베이직 브이넥</button></li>
+                  <li><button type="button" class="dd-link" data-go-sku="AST-TOP-07">에센셜 코트 베이직 라운드넥</button></li>
+                </ul>
+                <div class="dd-group-title" style="margin-top:10px;">전체 보기</div>
+                <ul class="dd-list">
+                  <li><button type="button" class="dd-link cat-all" data-nav-filter="top">유니폼 상의 전체 (7종)<span class="dd-arrow">→</span></button></li>
                 </ul>
               </div>
             </div>
           </li>
 
-          <!-- Dropdown 2: 탁구화 (NO prices!) -->
+          <!-- Dropdown 2: 유니폼 하의 -> 반바지 / 스커트 (NO prices!) -->
+          <li class="nav-item has-dd">
+            <button type="button" class="nav-trigger" data-nav-filter="bottom_group">
+              유니폼 하의
+              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="ss-dropdown wide">
+              <div>
+                <div class="dd-group-title">반바지 (2종 · 남녀공용)</div>
+                <ul class="dd-list">
+                  <li><button type="button" class="dd-link cat-all" data-nav-filter="shorts">반바지 전체 보기<span class="dd-arrow">→</span></button></li>
+                  <li><button type="button" class="dd-link" data-go-sku="AST-SHT-01">네온 스플릿 프로 숏 쇼츠 (4.0")</button></li>
+                  <li><button type="button" class="dd-link" data-go-sku="AST-SHT-02">네온 엣지 클럽 딥포켓 쇼츠 (6.5")</button></li>
+                </ul>
+              </div>
+              <div>
+                <div class="dd-group-title">스커트 (2종 · 이너쇼츠 내장)</div>
+                <ul class="dd-list">
+                  <li><button type="button" class="dd-link cat-all" data-nav-filter="skort">스커트 전체 보기<span class="dd-arrow">→</span></button></li>
+                  <li><button type="button" class="dd-link" data-go-sku="AST-SKT-01">스핀 플리츠 이너쇼츠 스커트</button></li>
+                  <li><button type="button" class="dd-link" data-go-sku="AST-SKT-02">페더 A라인 랩 이너쇼츠 스커트</button></li>
+                </ul>
+              </div>
+              <div class="dd-footer-bar">
+                <button type="button" class="dd-link cat-all" data-nav-filter="bottom_group">유니폼 하의 전체 보기 (반바지 · 스커트)<span class="dd-arrow">→</span></button>
+              </div>
+            </div>
+          </li>
+
+          <!-- Dropdown 3: 트레이닝·아우터 (3종, NO prices!) -->
+          <li class="nav-item has-dd">
+            <button type="button" class="nav-trigger" data-nav-filter="outerwear_group">
+              트레이닝·아우터
+              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="ss-dropdown">
+              <div class="dd-group-title">트레이닝복 · 자켓 · 후리스</div>
+              <ul class="dd-list">
+                <li><button type="button" class="dd-link cat-all" data-nav-filter="outerwear_group">트레이닝·아우터 전체<span class="dd-arrow">→</span></button></li>
+                <li><button type="button" class="dd-link" data-go-sku="AST-TRK-01">아레나 프로 웜업 트랙수트</button></li>
+                <li><button type="button" class="dd-link" data-go-sku="AST-OUT-01">윈드실드 코트 우븐 후드 자켓</button></li>
+                <li><button type="button" class="dd-link" data-go-sku="AST-OUT-02">써멀 코트 보아 하이브리드 후리스</button></li>
+              </ul>
+            </div>
+          </li>
+
+          <!-- Dropdown 4: 탁구화 (4종, NO prices!) -->
           <li class="nav-item has-dd">
             <button type="button" class="nav-trigger" data-nav-filter="shoes">
               탁구화
               <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="ss-dropdown">
-              <div class="dd-group-title">PRO TOUR 탁구화</div>
+              <div class="dd-group-title">PRO TOUR · COURT LIFE 탁구화 (4종)</div>
               <ul class="dd-list">
                 <li><button type="button" class="dd-link cat-all" data-nav-filter="shoes">탁구화 전체 보기<span class="dd-arrow">→</span></button></li>
-                <li><button type="button" class="dd-link" data-go-sku="AST-SHO-01">스피드윙 다이얼 프로</button></li>
-                <li><button type="button" class="dd-link" data-go-sku="AST-SHO-02">에어로블레이드 투어 레이스</button></li>
+                <li><button type="button" class="dd-link" data-go-sku="AST-SHO-01">스피드윙 다이얼 — 옵시디언 블랙</button></li>
+                <li><button type="button" class="dd-link" data-go-sku="AST-SHO-02">에어로블레이드 레이스 — 코발트 블랙</button></li>
+                <li><button type="button" class="dd-link" data-go-sku="AST-SHO-03">스피드윙 다이얼 — 화이트 코랄핑크</button></li>
+                <li><button type="button" class="dd-link" data-go-sku="AST-SHO-04">스피드윙 다이얼 — 화이트 볼트라임</button></li>
               </ul>
             </div>
           </li>
 
-          <!-- Dropdown 3: 가방·케이스 (NO prices!) -->
+          <!-- Dropdown 5: 가방·케이스 (12종, NO prices!) -->
           <li class="nav-item has-dd">
             <button type="button" class="nav-trigger" data-nav-filter="gear_group">
               가방·케이스
               <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="ss-dropdown wide">
+            <div class="ss-dropdown wide align-right">
               <div>
-                <div class="dd-group-title">백팩 · 크로스백</div>
+                <div class="dd-group-title">백팩 · 크로스백 (2컬러 확장)</div>
                 <ul class="dd-list">
                   <li><button type="button" class="dd-link cat-all" data-nav-filter="backpack">백팩 전체<span class="dd-arrow">→</span></button></li>
                   <li><button type="button" class="dd-link" data-go-sku="AST-BAG-01">프로 투어 35L 라커 백팩</button></li>
@@ -148,7 +195,7 @@
                 </ul>
               </div>
               <div>
-                <div class="dd-group-title">라켓 케이스</div>
+                <div class="dd-group-title">라켓 케이스 (8종)</div>
                 <ul class="dd-list">
                   <li><button type="button" class="dd-link cat-all" data-nav-filter="hardcase">4각 하드케이스 전체<span class="dd-arrow">→</span></button></li>
                   <li><button type="button" class="dd-link" data-go-sku="AST-HDC-01">펄스 웨이브 — 카본 블랙</button></li>
@@ -161,13 +208,13 @@
             </div>
           </li>
 
-          <!-- Dropdown 4: 라켓·용품 (NO prices!) -->
+          <!-- Dropdown 6: 라켓·용품 (NO prices!) -->
           <li class="nav-item has-dd">
             <button type="button" class="nav-trigger" data-scroll="curationSection">
               라켓·용품
               <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="ss-dropdown">
+            <div class="ss-dropdown align-right">
               <div class="dd-group-title">애즈트리 라켓 · 레벨별 추천</div>
               <ul class="dd-list">
                 <li><button type="button" class="dd-link" data-go-sku="AST-BLD-MARU">애즈트리 마루 Sensitive (5겹 순목)</button></li>
@@ -177,13 +224,13 @@
             </div>
           </li>
 
-          <!-- Dropdown 5: 클럽 단체복 (NO prices! Links to real Smart Store Club Package Detail Pages!) -->
+          <!-- Dropdown 7: 클럽 단체복 (NO prices!) -->
           <li class="nav-item has-dd">
             <button type="button" class="nav-trigger" data-scroll="clubSection">
-              클럽 단체복 (8벌↑) <span class="nav-pill-hot">무료마킹</span>
+              클럽 단체복 <span class="nav-pill-hot">무료마킹</span>
               <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="ss-dropdown">
+            <div class="ss-dropdown align-right">
               <div class="dd-group-title">AST-TEAM 단체 전용 상품</div>
               <ul class="dd-list">
                 <li><button type="button" class="dd-link" data-go-sku="AST-CLUB-SET2">CLUB 스타터 2종 세트 (15%↓)</button></li>
@@ -194,7 +241,7 @@
           </li>
 
           <li class="nav-item">
-            <button type="button" class="nav-trigger" data-scroll="noticeSection">사이즈·이용안내</button>
+            <button type="button" class="nav-trigger" data-scroll="noticeSection">사이즈·안내</button>
           </li>
         </ul>
       </div>
@@ -251,13 +298,13 @@
       </div>
     </section>
 
-    <!-- 5. Full 26-SKU Official Product Catalog -->
+    <!-- 5. Full 30-SKU Official Product Catalog -->
     <section class="catalog-section" id="catalogSection">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title" id="catalogHeading">2026/27 전체상품 (26종)</h2>
-            <p class="section-sub">상품을 클릭하면 상세페이지에서 색상별 사진·옵션·실측 사이즈표를 바로 확인하고 주문할 수 있습니다</p>
+            <h2 class="section-title" id="catalogHeading">2026/27 전체상품 (30종)</h2>
+            <p class="section-sub">상품을 클릭하면 상세페이지에서 남·여 실사 착용 컷, 색상별 사진, 옵션, 실측 사이즈표를 바로 확인할 수 있습니다</p>
           </div>
         </div>
 
@@ -271,7 +318,7 @@
               <button type="button" class="grade-pill" data-grade="COURT LIFE">COURT LIFE</button>
             </div>
             <div class="sort-right">
-              <span class="result-count" id="resultCount">총 <strong>26</strong>개 상품</span>
+              <span class="result-count" id="resultCount">총 <strong>30</strong>개 상품</span>
               <select class="sort-select" id="sortSelect" aria-label="상품 정렬">
                 <option value="catalog">카달록 기본순</option>
                 <option value="popular">인기순</option>
@@ -323,7 +370,7 @@
         <div class="section-head">
           <div>
             <h2 class="section-title">공식 사이즈 가이드 & 스토어 이용안내</h2>
-            <p class="section-sub">2026/27 마스터 카달록 p.16 실측 기준 · 스마트스토어 공지사항 및 전 상품 공통 하단 이미지로 동일 적용</p>
+            <p class="section-sub">2026/27 마스터 카달록 p.19 실측 기준 · 스마트스토어 공지사항 및 전 상품 공통 하단 이미지로 동일 적용</p>
           </div>
         </div>
         <div class="notice-grid" id="noticeSizeGrid"></div>
@@ -357,10 +404,12 @@
         <div class="footer-col">
           <h4>카테고리</h4>
           <ul>
-            <li><a href="#home" data-nav-filter="top">탁구 상의</a></li>
-            <li><a href="#home" data-nav-filter="shorts">반바지 · 탁구 치마</a></li>
-            <li><a href="#home" data-nav-filter="shoes">탁구화</a></li>
-            <li><a href="#home" data-nav-filter="gear_group">백팩 · 크로스백 · 케이스</a></li>
+            <li><a href="#home" data-nav-filter="top">유니폼 상의 (7종)</a></li>
+            <li><a href="#home" data-nav-filter="shorts">유니폼 하의 — 반바지 (2종)</a></li>
+            <li><a href="#home" data-nav-filter="skort">유니폼 하의 — 스커트 (2종)</a></li>
+            <li><a href="#home" data-nav-filter="outerwear_group">트레이닝·아우터 (3종)</a></li>
+            <li><a href="#home" data-nav-filter="shoes">탁구화 (4종)</a></li>
+            <li><a href="#home" data-nav-filter="gear_group">가방·라켓케이스 (12종)</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -384,7 +433,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 ASTREE. All rights reserved.</span>
-        <span>Naver Smart Store 100% Native Blueprint (v3)</span>
+        <span>Naver Smart Store 100% Native Blueprint (v4 · 30 SKUs)</span>
       </div>
     </div>
   </footer>

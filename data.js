@@ -1,13 +1,14 @@
-// ASTREE 2026/27 Naver Smart Store 100% Native Edition Data
+// ASTREE 2026/27 Naver Smart Store 100% Native Edition Data (v4 — 19-Page Master Catalog, 30 SKUs)
 window.ASTREE_DATA = {
   categories: [
-    { id: "all", name: "전체상품", short: "전체상품", count: 26 },
-    { id: "top", name: "탁구 상의", short: "탁구 상의", count: 5 },
-    { id: "shorts", name: "반바지", short: "반바지", count: 2 },
-    { id: "skort", name: "탁구 치마", short: "탁구 치마", count: 2 },
+    { id: "all", name: "전체상품", short: "전체상품", count: 30 },
+    { id: "top", name: "유니폼 상의", short: "유니폼 상의", count: 7 },
+    { id: "bottom_group", name: "유니폼 하의", short: "유니폼 하의", count: 4 },
+    { id: "shorts", name: "유니폼 하의 — 반바지", short: "└ 반바지", count: 2, sub: true },
+    { id: "skort", name: "유니폼 하의 — 스커트", short: "└ 스커트", count: 2, sub: true },
     { id: "tracksuit", name: "트레이닝복", short: "트레이닝복", count: 1 },
     { id: "outer", name: "자켓·후리스", short: "자켓·후리스", count: 2 },
-    { id: "shoes", name: "탁구화", short: "탁구화", count: 2 },
+    { id: "shoes", name: "탁구화", short: "탁구화", count: 4 },
     { id: "backpack", name: "백팩", short: "백팩", count: 2 },
     { id: "crossbag", name: "크로스백", short: "크로스백", count: 2 },
     { id: "hardcase", name: "4각 하드케이스", short: "하드케이스", count: 4 },
@@ -16,13 +17,13 @@ window.ASTREE_DATA = {
 
   heroSlides: [
     {
-      eyebrow: "2026 / 27 MASTER COLLECTION",
+      eyebrow: "2026 / 27 MASTER COLLECTION · 전제품 30종",
       title: "코트를 밝히는 랠리의 파동,<br /><span class='accent'>애즈트리 공식 스토어</span>",
-      desc: "화이트·베이지 0% 브라이트 코트 컬러 시스템. 시그니처 5-BAR 프로 저지부터 탁구화·라커 백팩·하드케이스까지 26종 전제품을 한눈에 만나보세요.",
+      desc: "프로 4색 경기복 5종과 3만원대 베이직 기본티 2종, 반바지·스커트, 탁구화 4종, 2컬러 확장 백팩까지 마스터 카달록 전제품 30종을 만나보세요.",
       ctaText: "시그니처 5-BAR 저지 보기",
       ctaType: "product",
       ctaTarget: "AST-TOP-01",
-      secondaryText: "전체 26종 둘러보기",
+      secondaryText: "전체 30종 둘러보기",
       secondaryType: "category",
       secondaryTarget: "all",
       img: "assets/img/hero-cover.webp",
@@ -31,11 +32,11 @@ window.ASTREE_DATA = {
     {
       eyebrow: "AST-TEAM STUDIO · 클럽 공식 혜택",
       title: "8벌 이상 클럽 단체복<br /><span class='accent'>등판 2단 마킹 0원</span>",
-      desc: "클럽 마킹 데이터를 영구 보관하여 신입 회원이 1벌만 추가 주문해도 최초 단체 할인가를 상시 보장합니다. 시안 확정 후 영업일 4~5일 출고.",
+      desc: "클럽 마킹 데이터를 영구 보관하여 신입 회원이 1벌만 추가 주문해도 최초 단체 할인가를 상시 보장합니다. 3만원대 기본티 10벌↑ 1도 로고 무상.",
       ctaText: "클럽 단체 세트 보러가기",
       ctaType: "product",
       ctaTarget: "AST-CLUB-SET2",
-      secondaryText: "단체복 추천 상의 보기",
+      secondaryText: "유니폼 상의 전체 보기",
       secondaryType: "category",
       secondaryTarget: "top",
       img: "assets/img/ast-top-04-lineup.webp",
@@ -43,40 +44,40 @@ window.ASTREE_DATA = {
       contain: true
     },
     {
-      eyebrow: "PRO TOUR FOOTWEAR",
-      title: "1mm 다이얼 & 228g 초경량<br /><span class='accent'>프로 투어 탁구화</span>",
-      desc: "급정지·사이드 스텝에서 밀리지 않는 천연 생고무 HEXA-GRIP 아웃솔과 3K 카본 토션 생크로 코트 풋워크를 완성하세요.",
+      eyebrow: "PRO TOUR · COURT LIFE FOOTWEAR 4종",
+      title: "1mm 다이얼 & 228g 초경량<br /><span class='accent'>26/27 프로 투어 탁구화</span>",
+      desc: "급정지·사이드 스텝에서 밀리지 않는 천연 생고무 HEXA-GRIP 아웃솔. 옵시디언 블랙부터 화이트 코랄핑크·볼트라임까지 4종 전개.",
       ctaText: "스피드윙 다이얼 프로 보기",
       ctaType: "product",
       ctaTarget: "AST-SHO-01",
-      secondaryText: "탁구화 전체 비교",
+      secondaryText: "탁구화 4종 전체 비교",
       secondaryType: "category",
       secondaryTarget: "shoes",
       img: "assets/img/ast-sho-01.webp",
-      caption: "AST-SHO-01 스피드윙 다이얼 프로 (카본블랙 · 화이트볼트 · 화이트코랄)",
+      caption: "AST-SHO-01~04 탁구화 4종 (옵시디언블랙 · 코발트레이스 · 화이트코랄 · 화이트볼트)",
       contain: true
     }
   ],
 
   quickTiles: [
-    { label: "탁구 상의", sub: "5종 · 20컬러", filter: "top", thumb: "assets/img/ast-top-01-c1.webp" },
-    { label: "반바지", sub: "2종 · 6컬러", filter: "shorts", thumb: "assets/img/ast-sht-01-c1.webp" },
-    { label: "탁구 치마", sub: "이너내장 2종", filter: "skort", thumb: "assets/img/ast-skt-01.webp" },
-    { label: "트레이닝·아우터", sub: "트랙수트/자켓", filter: "outerwear_group", thumb: "assets/img/ast-trk-01.webp" },
-    { label: "탁구화", sub: "다이얼 · 레이스", filter: "shoes", thumb: "assets/img/ast-sho-01.webp" },
-    { label: "백팩·크로스백", sub: "35L~8.5L 4종", filter: "bags_group", thumb: "assets/img/ast-bag-01.webp" },
+    { label: "유니폼 상의", sub: "7종 · 프로+기본티", filter: "top", thumb: "assets/img/ast-top-01-c1.webp" },
+    { label: "하의 · 반바지", sub: "4.0\" / 6.5\" 2종", filter: "shorts", thumb: "assets/img/ast-sht-01-c1.webp" },
+    { label: "하의 · 스커트", sub: "이너쇼츠 내장 2종", filter: "skort", thumb: "assets/img/ast-skt-01.webp" },
+    { label: "트레이닝·아우터", sub: "트랙수트·자켓·후리스", filter: "outerwear_group", thumb: "assets/img/ast-out-02.webp" },
+    { label: "탁구화", sub: "4종 · 다이얼/레이스", filter: "shoes", thumb: "assets/img/ast-sho-03.webp" },
+    { label: "백팩·크로스백", sub: "4종 · 2컬러 확장", filter: "bags_group", thumb: "assets/img/ast-bag-01-c1.webp" },
     { label: "하드·천케이스", sub: "라켓케이스 8종", filter: "cases_group", thumb: "assets/img/ast-hdc-01.webp" },
-    { label: "클럽 단체복", sub: "8벌↑ 무료마킹", action: "scroll-club", thumb: "assets/img/ast-top-04-c1.webp" }
+    { label: "클럽 단체복", sub: "8벌↑ 무료마킹", action: "scroll-club", thumb: "assets/img/ast-top-06-c1.webp" }
   ],
 
   products: [
-    // 1. 탁구 상의 (5종 x 4색)
+    // ==================== 1. 유니폼 상의 (7종: 프로 4색 5종 + 베이직 기본티 2종) ====================
     {
       sku: "AST-TOP-01",
       name: "시그니처 5-BAR 엠블럼 프로 저지",
       enName: "Signature 5-BAR Emblem Pro Jersey",
       category: "top",
-      categoryLabel: "탁구 상의",
+      categoryLabel: "유니폼 상의",
       grade: "PRO TOUR",
       price: 79000,
       sizes: ["85(XS)", "90(S)", "95(M)", "100(L)", "105(XL)", "110(2XL)", "115(3XL)"],
@@ -92,6 +93,12 @@ window.ASTREE_DATA = {
       ],
       badge: "BEST",
       popularity: 100,
+      modelFit: {
+        img: "assets/img/fit-ast-top-01.webp",
+        title: "남·여 선수 실사 착용 컷 (LOOKBOOK FIT)",
+        headline: "AST-TOP-01 시그니처 5-BAR 프로 저지 남·여 코트 착용 실루엣",
+        caption: "남성 모델 178cm (100/L · 아쿠아 시안 착용) · 여성 모델 166cm (90/S · 코랄 핑크 착용)"
+      },
       colors: [
         { name: "아쿠아 시안", hex: "#00B4E6", img: "assets/img/ast-top-01-c1.webp" },
         { name: "코랄 핑크", hex: "#E11D5F", img: "assets/img/ast-top-01-c2.webp" },
@@ -109,7 +116,7 @@ window.ASTREE_DATA = {
       name: "소닉 프리즘 크로스오버-V 경기복",
       enName: "Sonic Prism Crossover-V Match Jersey",
       category: "top",
-      categoryLabel: "탁구 상의",
+      categoryLabel: "유니폼 상의",
       grade: "PRO TOUR",
       price: 74000,
       sizes: ["85(XS)", "90(S)", "95(M)", "100(L)", "105(XL)", "110(2XL)", "115(3XL)"],
@@ -123,8 +130,14 @@ window.ASTREE_DATA = {
         "130gsm 초경량 원단으로 땀이 차도 피부 들러붙음 최소화",
         "대회 시인성이 뛰어난 4가지 고채도 토너먼트 컬러"
       ],
-      badge: "NEW",
+      badge: "PRO",
       popularity: 95,
+      modelFit: {
+        img: "assets/img/fit-ast-top-02.webp",
+        title: "남·여 선수 실사 착용 컷 (LOOKBOOK FIT)",
+        headline: "AST-TOP-02 소닉 프리즘 크로스오버-V 남·여 코트 착용 실루엣",
+        caption: "남성 모델 178cm (100/L · 스카이 블루 착용) · 여성 모델 166cm (90/S · 라즈베리 핑크 착용)"
+      },
       colors: [
         { name: "스카이 블루", hex: "#0EA5E9", img: "assets/img/ast-top-02-c1.webp" },
         { name: "라즈베리 핑크", hex: "#EC4899", img: "assets/img/ast-top-02-c2.webp" },
@@ -135,14 +148,14 @@ window.ASTREE_DATA = {
         { label: "앞·뒤 상세", img: "assets/img/ast-top-02-fb.webp" },
         { label: "4컬러 전체 라인업", img: "assets/img/ast-top-02-lineup.webp" }
       ],
-      related: ["AST-SHT-01", "AST-SHO-02", "AST-BAG-01", "AST-HDC-02"]
+      related: ["AST-SHT-01", "AST-SHO-04", "AST-BAG-01", "AST-HDC-02"]
     },
     {
       sku: "AST-TOP-03",
       name: "오로라 웨이브 키홀 V-노치 저지",
       enName: "Aurora Wave Keyhole V-Notch Jersey",
       category: "top",
-      categoryLabel: "탁구 상의",
+      categoryLabel: "유니폼 상의",
       grade: "PRO TOUR",
       price: 69000,
       sizes: ["85(XS)", "90(S)", "95(M)", "100(L)", "105(XL)", "110(2XL)", "115(3XL)"],
@@ -157,6 +170,12 @@ window.ASTREE_DATA = {
         "등판 하단부 심플 컬러로 팀 로고·이름 마킹 가독성 우수"
       ],
       popularity: 88,
+      modelFit: {
+        img: "assets/img/fit-ast-top-03.webp",
+        title: "남·여 선수 실사 착용 컷 (LOOKBOOK FIT)",
+        headline: "AST-TOP-03 오로라 웨이브 키홀 V-노치 남·여 코트 착용 실루엣",
+        caption: "남성 모델 178cm (100/L · 민트 터콰이즈 착용) · 여성 모델 166cm (90/S · 피치 오키드 착용)"
+      },
       colors: [
         { name: "민트 터콰이즈", hex: "#14B8A6", img: "assets/img/ast-top-03-c1.webp" },
         { name: "피치 오키드", hex: "#F472B6", img: "assets/img/ast-top-03-c2.webp" },
@@ -174,7 +193,7 @@ window.ASTREE_DATA = {
       name: "클럽 시그니처 아치-V 팀 유니폼",
       enName: "Club Signature Arch-V Team Uniform",
       category: "top",
-      categoryLabel: "탁구 상의",
+      categoryLabel: "유니폼 상의",
       grade: "CLUB CORE",
       price: 62000,
       sizes: ["85(XS)", "90(S)", "95(M)", "100(L)", "105(XL)", "110(2XL)", "115(3XL)"],
@@ -190,6 +209,12 @@ window.ASTREE_DATA = {
       ],
       badge: "단체복 1위",
       popularity: 97,
+      modelFit: {
+        img: "assets/img/fit-ast-top-04.webp",
+        title: "남·여 선수 실사 착용 컷 (LOOKBOOK FIT)",
+        headline: "AST-TOP-04 클럽 시그니처 아치-V 팀 유니폼 남·여 코트 착용 실루엣",
+        caption: "남성 모델 178cm (100/L · 로얄 블루 착용) · 여성 모델 166cm (90/S · 코랄 크림슨 착용)"
+      },
       colors: [
         { name: "로얄 블루", hex: "#2563EB", img: "assets/img/ast-top-04-c1.webp" },
         { name: "아쿠아 민트", hex: "#0D9488", img: "assets/img/ast-top-04-c2.webp" },
@@ -207,7 +232,7 @@ window.ASTREE_DATA = {
       name: "크리스탈 지오 레이어드-V 경기복",
       enName: "Crystal Geo Layered-V Match Jersey",
       category: "top",
-      categoryLabel: "탁구 상의",
+      categoryLabel: "유니폼 상의",
       grade: "COURT LIFE",
       price: 59000,
       sizes: ["85(XS)", "90(S)", "95(M)", "100(L)", "105(XL)", "110(2XL)", "115(3XL)"],
@@ -218,10 +243,16 @@ window.ASTREE_DATA = {
       features: [
         "입체 크리스탈 지오메트릭 패턴과 네이비 사이드 패널의 슬림 착시 효과",
         "59,000원 합리적 가격대로 입문·레슨·혼합복식 커플복 강력 추천",
-        "탁구 치마(AST-SKT-01/02) 및 블랙 쇼츠와 완벽 매칭되는 4컬러",
+        "스커트(AST-SKT-01/02) 및 블랙 쇼츠와 완벽 매칭되는 4컬러",
         "가볍고 부드러운 132gsm 원단으로 장시간 레슨에도 쾌적함 유지"
       ],
       popularity: 84,
+      modelFit: {
+        img: "assets/img/fit-ast-top-05.webp",
+        title: "남·여 선수 실사 착용 컷 (LOOKBOOK FIT)",
+        headline: "AST-TOP-05 크리스탈 지오 레이어드-V 남·여 코트 착용 실루엣",
+        caption: "남성 모델 178cm (100/L · 스카이 아쿠아 착용) · 여성 모델 166cm (90/S · 코랄 블라썸 핑크 착용)"
+      },
       colors: [
         { name: "코랄 블라썸 핑크", hex: "#FB7185", img: "assets/img/ast-top-05-c1.webp" },
         { name: "스카이 아쿠아", hex: "#38BDF8", img: "assets/img/ast-top-05-c2.webp" },
@@ -234,36 +265,118 @@ window.ASTREE_DATA = {
       ],
       related: ["AST-SKT-02", "AST-SHT-02", "AST-SFC-04", "AST-CRB-02"]
     },
-
-    // 2. 반바지 (2종 x 3색)
     {
-      sku: "AST-SHT-01",
-      name: "네온 스플릿 런지 프로 경기 쇼츠",
-      enName: "Neon Split Lunge Pro Match Shorts",
-      category: "shorts",
-      categoryLabel: "반바지",
-      grade: "PRO TOUR",
-      price: 56000,
-      sizes: ["S(85)", "M(90)", "L(95)", "XL(100)", "2XL(105)", "3XL(110)"],
-      sizeType: "unisex_bottom",
-      sizeSummary: "Unisex S~3XL (인심 5.5\")",
-      specShort: "인심 5.5\" 사이드 스플릿 · 4-Way 스트레치",
-      fabric: "4-Way 하이스트레치 우븐 (폴리 88% · 스판덱스 12%, 발수·속건)",
+      sku: "AST-TOP-06",
+      name: "에센셜 코트 베이직 브이넥 티셔츠",
+      enName: "Essential Court Basic V-Neck Tee",
+      category: "top",
+      categoryLabel: "유니폼 상의",
+      grade: "CLUB CORE",
+      price: 36000,
+      sizes: ["85(XS)", "90(S)", "95(M)", "100(L)", "105(XL)", "110(2XL)", "115(3XL)"],
+      sizeType: "unisex_top",
+      sizeSummary: "Unisex 85~115",
+      specShort: "136gsm AST-LITE™ 솔리드 핀메쉬 · 3만원대 가성비",
+      fabric: "136gsm AST-LITE™ 초속건 솔리드 핀메쉬 (폴리 100%, 쾌적 통기·무패턴 솔리드)",
       features: [
-        "깊은 런지·사이드 스텝에도 허벅지 걸림이 없는 5.5인치 프로 경기 핏",
-        "사이드 V-스플릿 + 형광 포인트 트림으로 모든 ASTREE 상의와 100% 매칭",
-        "흔들림 없는 내장 드로우코드 & 메쉬 통기 포켓",
-        "탁구공 2~3구를 안정적으로 보관하는 딥 사이드 포켓"
+        "36,000원 합리적 가격으로 레슨·데일리 연습·아카데미 단체복에 최적화된 솔리드 브이넥",
+        "136gsm AST-LITE™ 핀메쉬 원단으로 땀을 빠르게 배출하고 가벼운 착용감 유지",
+        "좌측 가슴 미니멀 5-BAR 심볼과 깔끔한 등판으로 10벌↑ 주문 시 1도 클럽 로고 인쇄 무상",
+        "로얄 코발트블루·제트 블랙·비비드 코랄로즈 3가지 데일리 컬러 전개"
       ],
-      badge: "BEST",
-      popularity: 94,
+      badge: "NEW · 3만원대",
+      popularity: 93,
+      modelFit: {
+        img: "assets/img/fit-ast-top-06.webp",
+        title: "남·여 선수 실사 착용 컷 (LOOKBOOK FIT)",
+        headline: "AST-TOP-06 에센셜 코트 베이직 브이넥 남·여 코트 착용 실루엣",
+        caption: "남성 모델 178cm (100/L · 로얄 코발트블루 착용) · 여성 모델 166cm (90/S · 비비드 코랄로즈 착용)"
+      },
       colors: [
-        { name: "블랙 × 볼트 라임", hex: "#A3E635", img: "assets/img/ast-sht-01-c1.webp" },
-        { name: "블랙 × 아스트로 시안", hex: "#00B4E6", img: "assets/img/ast-sht-01-c2.webp" },
-        { name: "블랙 × 핫 핑크", hex: "#EC4899", img: "assets/img/ast-sht-01-c3.webp" }
+        { name: "로얄 코발트블루", hex: "#2563EB", img: "assets/img/ast-top-06-c1.webp" },
+        { name: "제트 블랙", hex: "#111827", img: "assets/img/ast-top-06-c2.webp" },
+        { name: "비비드 코랄로즈", hex: "#E11D48", img: "assets/img/ast-top-06-c3.webp" }
       ],
       gallery: [
-        { label: "3컬러 전체 라인업", img: "assets/img/ast-sht-01-lineup.webp" }
+        { label: "앞·뒤 상세", img: "assets/img/ast-top-06-fb.webp" },
+        { label: "3컬러 전체 라인업", img: "assets/img/ast-top-06-lineup.webp" }
+      ],
+      related: ["AST-TOP-07", "AST-SHT-01", "AST-SHT-02", "AST-SKT-02"]
+    },
+    {
+      sku: "AST-TOP-07",
+      name: "에센셜 코트 베이직 라운드넥 티셔츠",
+      enName: "Essential Court Basic Round-Neck Tee",
+      category: "top",
+      categoryLabel: "유니폼 상의",
+      grade: "CLUB CORE",
+      price: 35000,
+      sizes: ["85(XS)", "90(S)", "95(M)", "100(L)", "105(XL)", "110(2XL)", "115(3XL)"],
+      sizeType: "unisex_top",
+      sizeSummary: "Unisex 85~115",
+      specShort: "138gsm AST-LITE™ 드라이 인터락 · 35,000원",
+      fabric: "138gsm AST-LITE™ 소프트 드라이 인터락 (부드러운 촉감·목늘어남 방지 립)",
+      features: [
+        "누구나 부담 없이 입는 클래식 라운드넥과 목 늘어남을 방지하는 탄탄한 넥 립 적용",
+        "138gsm 소프트 드라이 인터락 원단으로 피부 자극 없이 쾌적한 데일리 연습복",
+        "35,000원 가성비 기본티 — 아카데미·동호회 10벌↑ 주문 시 등판 1도 클럽 로고 인쇄 무상",
+        "아쿠아 스카이블루·차콜 블랙·에메랄드 민트 3가지 산뜻한 솔리드 컬러"
+      ],
+      badge: "NEW · 3만원대",
+      popularity: 92,
+      modelFit: {
+        img: "assets/img/fit-ast-top-07.webp",
+        title: "남·여 선수 실사 착용 컷 (LOOKBOOK FIT)",
+        headline: "AST-TOP-07 에센셜 코트 베이직 라운드넥 남·여 코트 착용 실루엣",
+        caption: "남성 모델 178cm (100/L · 아쿠아 스카이블루 착용) · 여성 모델 166cm (90/S · 에메랄드 민트 착용)"
+      },
+      colors: [
+        { name: "아쿠아 스카이블루", hex: "#0EA5E9", img: "assets/img/ast-top-07-c1.webp" },
+        { name: "차콜 블랙", hex: "#1F2937", img: "assets/img/ast-top-07-c2.webp" },
+        { name: "에메랄드 민트", hex: "#10B981", img: "assets/img/ast-top-07-c3.webp" }
+      ],
+      gallery: [
+        { label: "앞·뒤 상세", img: "assets/img/ast-top-07-fb.webp" },
+        { label: "3컬러 전체 라인업", img: "assets/img/ast-top-07-lineup.webp" }
+      ],
+      related: ["AST-TOP-06", "AST-SHT-02", "AST-SKT-01", "AST-BAG-02"]
+    },
+
+    // ==================== 2. 유니폼 하의 — 반바지 (2종 x 3색) ====================
+    {
+      sku: "AST-SHT-01",
+      name: "네온 스플릿 프로 숏 경기 쇼츠",
+      enName: "Neon Split Pro Short Match Shorts",
+      category: "shorts",
+      categoryLabel: "유니폼 하의 · 반바지",
+      grade: "PRO TOUR",
+      price: 56000,
+      sizes: ["85(XS)", "90(S)", "95(M)", "100(L)", "105(XL)", "110(2XL)", "115(3XL)"],
+      sizeType: "unisex_bottom",
+      sizeSummary: "Unisex 85~115 (4.0\" 프로 숏 컷)",
+      specShort: "인심 4.0\" 프로 숏 컷 · 122gsm AST-FLEX™ · 무배색 솔리드",
+      fabric: "122gsm AST-FLEX™ 초경량 4-Way 스트레치 우븐 (폴리 88% · 스판 12%, 발수·속건)",
+      features: [
+        "26/27 리뉴얼 4.0인치 프로 숏 컷 — 깊은 런지·사이드 스텝에서 허벅지 간섭 제로",
+        "좌우 불필요한 배색을 덜어낸 깔끔한 솔리드 바디 + 정교한 애즈트리 5-BAR 로고 포인트",
+        "122gsm AST-FLEX™ 초경량 스트레치 원단으로 땀에 젖어도 다리에 달라붙지 않음",
+        "블랙×화이트로고 · 블랙×형광그린로고 · 형광그린×블랙로고 3컬러 전개"
+      ],
+      badge: "BEST · 4.0\" NEW",
+      popularity: 96,
+      modelFit: {
+        img: "assets/img/fit-ast-sht-01.webp",
+        title: "남·여 선수 실사 착용 컷 (LOOKBOOK FIT)",
+        headline: "AST-SHT-01 4.0\" 프로 숏 경기 쇼츠 남·여 코트 착용 실루엣",
+        caption: "남성 모델 178cm (100/L · 블랙×형광그린 착용) · 여성 모델 166cm (90/S · 블랙×화이트 착용)"
+      },
+      colors: [
+        { name: "옵시디언 블랙 × 화이트 로고", hex: "#0F172A", img: "assets/img/ast-sht-01-c1.webp" },
+        { name: "옵시디언 블랙 × 형광그린 로고", hex: "#22C55E", img: "assets/img/ast-sht-01-c2.webp" },
+        { name: "네온 형광그린 × 블랙 로고", hex: "#4ADE80", img: "assets/img/ast-sht-01-c3.webp" }
+      ],
+      gallery: [
+        { label: "3컬러 전체 라인업 (4.0\" 솔리드 프로 컷)", img: "assets/img/ast-sht-01-lineup.webp" }
       ],
       related: ["AST-TOP-01", "AST-TOP-02", "AST-SHO-01", "AST-BAG-01"]
     },
@@ -272,12 +385,12 @@ window.ASTREE_DATA = {
       name: "네온 엣지 클럽 딥포켓 쇼츠",
       enName: "Neon Edge Club Deep-Pocket Shorts",
       category: "shorts",
-      categoryLabel: "반바지",
+      categoryLabel: "유니폼 하의 · 반바지",
       grade: "CLUB CORE",
       price: 48000,
-      sizes: ["S(85)", "M(90)", "L(95)", "XL(100)", "2XL(105)", "3XL(110)"],
+      sizes: ["85(XS)", "90(S)", "95(M)", "100(L)", "105(XL)", "110(2XL)", "115(3XL)"],
       sizeType: "unisex_bottom",
-      sizeSummary: "Unisex S~3XL (인심 6.5\")",
+      sizeSummary: "Unisex 85~115 (6.5\" 딥포켓)",
       specShort: "인심 6.5\" · 19cm 딥포켓 · 클럽 데일리",
       fabric: "경량 마이크로 트윌 스트레치 (구김 방지·쾌적한 통기성)",
       features: [
@@ -287,6 +400,12 @@ window.ASTREE_DATA = {
         "48,000원 가성비로 상의와 단체 세트 구성에 최적"
       ],
       popularity: 86,
+      modelFit: {
+        img: "assets/img/fit-ast-sht-02.webp",
+        title: "남·여 선수 실사 착용 컷 (LOOKBOOK FIT)",
+        headline: "AST-SHT-02 클럽 딥포켓 6.5\" 쇼츠 남·여 코트 착용 실루엣",
+        caption: "남성 모델 178cm (100/L · 차콜×네온그린 착용) · 여성 모델 166cm (90/S · 차콜×아쿠아 착용)"
+      },
       colors: [
         { name: "차콜블랙 × 네온 그린", hex: "#22C55E", img: "assets/img/ast-sht-02-c1.webp" },
         { name: "차콜블랙 × 네온 오렌지", hex: "#F97316", img: "assets/img/ast-sht-02-c2.webp" },
@@ -295,65 +414,78 @@ window.ASTREE_DATA = {
       gallery: [
         { label: "3컬러 전체 라인업", img: "assets/img/ast-sht-02-lineup.webp" }
       ],
-      related: ["AST-TOP-04", "AST-TOP-03", "AST-BAG-02", "AST-CRB-01"]
+      related: ["AST-TOP-04", "AST-TOP-06", "AST-BAG-02", "AST-CRB-01"]
     },
 
-    // 3. 탁구 치마 / 이너내장 스코트 (2종)
+    // ==================== 3. 유니폼 하의 — 스커트 (2종 · 이너쇼츠 내장) ====================
     {
       sku: "AST-SKT-01",
-      name: "스핀 플리츠 이너쇼츠 스코트",
-      enName: "Spin Pleats Inner-Shorts Skort",
+      name: "스핀 플리츠 이너쇼츠 스커트",
+      enName: "Spin Pleats Inner-Shorts Skirt",
       category: "skort",
-      categoryLabel: "탁구 치마",
+      categoryLabel: "유니폼 하의 · 스커트",
       grade: "PRO TOUR",
       price: 68000,
-      sizes: ["WS(55)", "WM(66)", "WL(77)", "WXL(88)", "W2XL(99)"],
+      sizes: ["WS(85/55)", "WM(90/66)", "WL(95/77)", "WXL(100/88)", "W2XL(105)"],
       sizeType: "women_skort",
-      sizeSummary: "Women WS~W2XL",
+      sizeSummary: "Women WS~W2XL (이너쇼츠 내장)",
       specShort: "컴프레션 이너쇼츠 + 탁구공 사이드 볼포켓",
       fabric: "고탄력 플리츠 우븐 + 쿨링 컴프레션 이너쇼츠 (폴리 86% · 스판 14%)",
       features: [
-        "격렬한 풋워크에도 말려 올라가지 않는 논슬립 이너쇼츠 일체형",
+        "격렬한 풋워크에도 말려 올라가지 않는 논슬립 이너쇼츠 일체형 스커트",
         "이너쇼츠 측면 전용 메쉬 볼포켓 탑재 — 서브용 탁구공 즉시 수납",
         "티타늄 네이비 + 아스트로 시안 배색 플리츠로 움직임 시 입체 실루엣",
         "복부를 편안하게 잡아주는 하이웨이스트 와이드 밴드"
       ],
       badge: "BEST",
       popularity: 92,
+      modelFit: {
+        img: "assets/img/fit-ast-skt-01.webp",
+        title: "여성 선수 실사 착용 컷 (LOOKBOOK FIT)",
+        headline: "AST-SKT-01 스핀 플리츠 이너쇼츠 스커트 코트 착용 실루엣",
+        caption: "여성 모델 166cm (WM/90 착용) · 아쿠아·코랄 유니폼 상의와 완벽한 팀 매칭"
+      },
       colors: [
         { name: "티타늄 네이비 × 아스트로 시안", hex: "#1E3A5F", img: "assets/img/ast-skt-01.webp" }
       ],
       gallery: [],
-      related: ["AST-TOP-01", "AST-TOP-03", "AST-SHO-01", "AST-SFC-02"]
+      related: ["AST-TOP-01", "AST-TOP-03", "AST-SHO-03", "AST-SFC-02"]
     },
     {
       sku: "AST-SKT-02",
-      name: "페더 A라인 랩 이너쇼츠 스코트",
-      enName: "Feather A-Line Wrap Inner-Shorts Skort",
+      name: "페더 A라인 랩 이너쇼츠 스커트",
+      enName: "Feather A-Line Wrap Inner-Shorts Skirt",
       category: "skort",
-      categoryLabel: "탁구 치마",
+      categoryLabel: "유니폼 하의 · 스커트",
       grade: "COURT LIFE",
       price: 64000,
-      sizes: ["WS(55)", "WM(66)", "WL(77)", "WXL(88)", "W2XL(99)"],
+      sizes: ["WS(85/55)", "WM(90/66)", "WL(95/77)", "WXL(100/88)", "W2XL(105)"],
       sizeType: "women_skort",
-      sizeSummary: "Women WS~W2XL",
-      specShort: "초경량 A라인 랩 스타일 · 이너 볼포켓 내장",
-      fabric: "페더라이트 스트레치 우븐 + 소프트 이너 레깅스 쇼츠",
+      sizeSummary: "Women WS~W2XL (무봉제 심리스 이너)",
+      specShort: "겉면 무로고 · 180gsm 심리스 이너팬츠 히든 로고",
+      fabric: "페더라이트 스트레치 우븐 + 180gsm 무봉제 심리스 이너팬츠",
       features: [
-        "체형을 자연스럽게 보정하는 깔끔한 A라인 랩(Wrap) 스커트 패턴",
-        "옵시디언 블랙 × 크림슨 코랄 파이핑으로 모든 핑크·코랄 상의와 베스트 매치",
-        "이너쇼츠 좌우 볼포켓 내장으로 편리한 경기 운영",
-        "구김이 적고 빠르게 건조되어 원정 대회 휴대성 우수"
+        "26/27 업그레이드 — 겉면 무로고 미니멀 A라인 랩 스커트 & 크림슨 코랄 파이핑",
+        "내장 180gsm 무봉제 심리스 이너팬츠 허벅지 정면·좌측 45° 코랄 'astree' 히든 로고 포인트",
+        "이너팬츠 전용 탁구공 수납 포켓 내장으로 안정적인 경기 운영",
+        "구김이 적고 가벼워 원정 대회 및 데일리 레슨 착용감 탁월"
       ],
-      popularity: 83,
+      badge: "UPGRADED",
+      popularity: 88,
+      modelFit: {
+        img: "assets/img/fit-ast-skt-02.webp",
+        title: "여성 선수 실사 착용 컷 (LOOKBOOK FIT)",
+        headline: "AST-SKT-02 페더 A라인 랩 이너쇼츠 스커트 코트 착용 실루엣",
+        caption: "여성 모델 166cm (WM/90 착용) · 겉면 무로고 미니멀 A라인 & 심리스 이너팬츠 실루엣"
+      },
       colors: [
         { name: "옵시디언 블랙 × 크림슨 코랄", hex: "#E11D48", img: "assets/img/ast-skt-02.webp" }
       ],
       gallery: [],
-      related: ["AST-TOP-05", "AST-TOP-04", "AST-SHO-02", "AST-SFC-04"]
+      related: ["AST-TOP-05", "AST-TOP-06", "AST-SHO-03", "AST-SFC-04"]
     },
 
-    // 4. 트레이닝복 (1종)
+    // ==================== 4. 트레이닝복 (1종) ====================
     {
       sku: "AST-TRK-01",
       name: "아레나 프로 웜업 트랙수트 세트",
@@ -375,6 +507,12 @@ window.ASTREE_DATA = {
       ],
       badge: "PRO",
       popularity: 90,
+      modelFit: {
+        img: "assets/img/fit-ast-trk-01.webp",
+        title: "남·여 선수 실사 착용 컷 (LOOKBOOK FIT)",
+        headline: "AST-TRK-01 아레나 프로 웜업 트랙수트 남·여 코트 착용 실루엣",
+        caption: "남성 모델 178cm (100/L 착용) · 여성 모델 166cm (90/S 착용) · 슬림 애슬레틱 테이퍼드 핏"
+      },
       colors: [
         { name: "옵시디언 블랙 × 아스트로 시안", hex: "#0F172A", img: "assets/img/ast-trk-01.webp" }
       ],
@@ -382,7 +520,7 @@ window.ASTREE_DATA = {
       related: ["AST-TOP-01", "AST-OUT-01", "AST-BAG-01", "AST-SHO-01"]
     },
 
-    // 5. 자켓 / 후리스 (2종)
+    // ==================== 5. 자켓 / 후리스 (2종) ====================
     {
       sku: "AST-OUT-01",
       name: "윈드실드 코트 우븐 후드 자켓",
@@ -394,20 +532,27 @@ window.ASTREE_DATA = {
       sizes: ["85(XS)", "90(S)", "95(M)", "100(L)", "105(XL)", "110(2XL)", "115(3XL)"],
       sizeType: "unisex_top",
       sizeSummary: "Unisex 85~115",
-      specShort: "118gsm 초경량 방풍·발수 · 등판 벤틸레이션",
+      specShort: "118gsm 방풍·발수 · 등판 V-요크 대형 톤온톤 5-BAR",
       fabric: "118gsm 고밀도 나일론 립스톱 (방풍 + DWR 생활발수 코팅)",
       features: [
-        "경기 전후 체온 저하를 막아주는 초경량 118gsm 방풍 우븐 자켓",
-        "등판 V-쉐입 통풍(벤틸레이션) 구조로 땀 배출과 보온을 동시 해결",
-        "코발트 블루 × 딥블랙 투톤 컬러블록 + 시안 파이핑 포인트",
-        "접어서 백팩에 쏙 들어가는 휴대성 — 봄·가을·실내 체육관 필수템"
+        "경기 전후 체온 저하를 막아주는 초경량 118gsm 방풍 우븐 후드 자켓",
+        "26/27 시그니처 디테일 — 등판 V-요크 라인에 대형 톤온톤 크롭 5-BAR 심볼 적용",
+        "코발트 블루 × 딥블랙 투톤 컬러블록과 방풍 지퍼 사이드 포켓",
+        "접어서 백팩에 쏙 들어가는 휴대성 — 봄·가을·실내 체육관 필수 아우터"
       ],
-      popularity: 85,
+      badge: "UPGRADED",
+      popularity: 87,
+      modelFit: {
+        img: "assets/img/fit-ast-out-01.webp",
+        title: "남·여 선수 실사 착용 컷 (LOOKBOOK FIT)",
+        headline: "AST-OUT-01 윈드실드 코트 우븐 후드 자켓 남·여 착용 실루엣",
+        caption: "남성 모델 178cm (100/L 착용) · 여성 모델 166cm (90/S 착용) · 방풍 코발트×블랙 컬러블록"
+      },
       colors: [
         { name: "코발트 블루 × 옵시디언 블랙", hex: "#1D4ED8", img: "assets/img/ast-out-01.webp" }
       ],
       gallery: [],
-      related: ["AST-TRK-01", "AST-TOP-02", "AST-BAG-02", "AST-SHT-01"]
+      related: ["AST-TRK-01", "AST-OUT-02", "AST-BAG-02", "AST-SHT-01"]
     },
     {
       sku: "AST-OUT-02",
@@ -420,27 +565,34 @@ window.ASTREE_DATA = {
       sizes: ["85(XS)", "90(S)", "95(M)", "100(L)", "105(XL)", "110(2XL)", "115(3XL)"],
       sizeType: "unisex_top",
       sizeSummary: "Unisex 85~115",
-      specShort: "340gsm 고밀도 보아 + 방풍 안감 하이브리드",
-      fabric: "340gsm 써멀 보아 플리스 + 우븐 가슴포켓 + 방풍 멤브레인 안감",
+      specShort: "340gsm 브라이트 아이스 스카이 보아 · 방풍 안감",
+      fabric: "340gsm 브라이트 아이스 스카이 보아 플리스 + 딥 네이비 우븐 포켓 + 방풍 안감",
       features: [
-        "동절기 차가운 체육관 대기 시간에도 완벽 보온 — 방풍 안감 내장",
-        "가슴 우븐 지퍼 포켓으로 소지품 수납 및 고급 하이브리드 룩 완성",
-        "어깨·팔꿈치 움직임이 편안한 레귤러 애슬레틱 패턴",
-        "탁구장 출퇴근부터 일상 데일리 아우터까지 활용도 높은 차콜 네이비"
+        "26/27 신규 브라이트 컬러 — 화사한 아이스 스카이(Ice-Sky Mist) 보아 × 딥 네이비 포켓",
+        "동절기 차가운 체육관 대기 시간에도 완벽 보온을 유지하는 방풍 멤브레인 안감",
+        "가슴 딥 네이비 우븐 지퍼 포켓 위에 선명한 애즈트리 5-BAR 화이트 로고",
+        "탁구장 이동부터 겨울 일상 데일리 아우터까지 폭넓게 활용 가능"
       ],
-      popularity: 81,
+      badge: "NEW COLOR",
+      popularity: 89,
+      modelFit: {
+        img: "assets/img/fit-ast-out-02.webp",
+        title: "남·여 선수 실사 착용 컷 (LOOKBOOK FIT)",
+        headline: "AST-OUT-02 아이스 스카이 보아 하이브리드 후리스 남·여 착용 실루엣",
+        caption: "남성 모델 178cm (100/L 착용) · 여성 모델 166cm (90/S 착용) · 화사한 아이스 스카이 컬러"
+      },
       colors: [
-        { name: "차콜 네이비 × 아스트로 시안", hex: "#334155", img: "assets/img/ast-out-02.webp" }
+        { name: "브라이트 아이스 스카이 × 딥 네이비", hex: "#BAE6FD", img: "assets/img/ast-out-02.webp" }
       ],
       gallery: [],
       related: ["AST-TRK-01", "AST-OUT-01", "AST-BAG-02", "AST-CRB-02"]
     },
 
-    // 6. 탁구화 (2종)
+    // ==================== 6. 탁구화 (4종: 다크 2종 + 화이트 2종) ====================
     {
       sku: "AST-SHO-01",
-      name: "스피드윙 다이얼 프로 탁구화",
-      enName: "Speedwing Dial Pro Table Tennis Shoes",
+      name: "스피드윙 다이얼 프로 — 옵시디언 블랙",
+      enName: "Speedwing Dial Pro — Obsidian Black",
       category: "shoes",
       categoryLabel: "탁구화",
       grade: "PRO TOUR",
@@ -449,27 +601,25 @@ window.ASTREE_DATA = {
       sizeType: "shoes",
       sizeSummary: "230~290mm (265g)",
       specShort: "1mm 와이어 다이얼 · 천연 생고무 HEXA-GRIP",
-      fabric: "엔지니어드 통기 메쉬 + TPU 측면 서포트 + 천연 생고무 HEXA-GRIP 아웃솔",
+      fabric: "엔지니어드 통기 메쉬 + TPU 측면 5-BAR 케이지 + 천연 생고무 HEXA-GRIP 아웃솔",
       features: [
         "1mm 단위 미세 장력 조절이 가능한 프로 와이어 다이얼 피팅 시스템",
         "급정지·사이드 스텝에서 미끄럼을 제로화하는 천연 생고무 HEXA-GRIP 아웃솔",
         "265g(260mm 기준) 경량 설계와 발등 안정성을 높이는 TPU 래터럴 가드",
-        "26/27 신규 카본블랙 외 시그니처 화이트×볼트·화이트×코랄 컬러 선택 가능"
+        "시크한 옵시디언 블랙 베이스에 시안·볼트 라임 프로 포인트"
       ],
       badge: "BEST",
       popularity: 99,
       colors: [
-        { name: "카본 블랙 × 시안·볼트 (26/27 NEW)", hex: "#0F172A", img: "assets/img/ast-sho-01.webp" },
-        { name: "화이트 × 볼트 라임 (시그니처)", hex: "#A3E635", img: "assets/img/ast-sho-01-volt.webp" },
-        { name: "화이트 × 코랄 핑크 (시그니처)", hex: "#FB7185", img: "assets/img/ast-sho-01-coral.webp" }
+        { name: "옵시디언 블랙 × 시안·볼트", hex: "#0F172A", img: "assets/img/ast-sho-01.webp" }
       ],
       gallery: [],
-      related: ["AST-SHO-02", "AST-BAG-01", "AST-TOP-01", "AST-SHT-01"]
+      related: ["AST-SHO-04", "AST-SHO-03", "AST-SHO-02", "AST-BAG-01"]
     },
     {
       sku: "AST-SHO-02",
-      name: "에어로블레이드 투어 레이스 탁구화",
-      enName: "Aeroblade Tour Lace Table Tennis Shoes",
+      name: "에어로블레이드 투어 레이스 — 코발트 블랙",
+      enName: "Aeroblade Tour Lace — Cobalt Black",
       category: "shoes",
       categoryLabel: "탁구화",
       grade: "PRO TOUR",
@@ -477,24 +627,78 @@ window.ASTREE_DATA = {
       sizes: ["225", "230", "235", "240", "245", "250", "255", "260", "265", "270", "275", "280", "285", "290"],
       sizeType: "shoes",
       sizeSummary: "225~290mm (초경량 228g)",
-      specShort: "228g 초경량 · 3K 카본 토션 생크 · 로우프로파일",
+      specShort: "228g 초경량 · 3K 카본 토션 생크 · 레이스 피팅",
       fabric: "초경량 모노메쉬 어퍼 + 3K 카본 토션 생크 + 고반발 EVA 미드솔",
       features: [
         "228g 초경량 무게로 빠른 전후좌우 풋워크와 폭발적인 첫 스텝 구현",
         "중족부 비틀림을 완벽 차단하는 리얼 3K 카본 토션 생크 내장",
-        "발볼이 넓은 한국인 발형에도 편안한 정교한 레이스(끈) 피팅",
-        "미드나잇 네이비 × 크림슨 레드 아웃솔 포인트의 프로 투어 디자인"
+        "발볼이 넓은 한국인 발형에도 정교하게 밀착되는 레이스(끈) 피팅",
+        "코발트 블루 × 블랙 어퍼와 크림슨 레드 아웃솔 포인트"
       ],
       badge: "초경량 228g",
       popularity: 91,
       colors: [
-        { name: "미드나잇 네이비 × 크림슨 레드", hex: "#1E3A8A", img: "assets/img/ast-sho-02.webp" }
+        { name: "코발트 블랙 × 크림슨 아웃솔", hex: "#1E3A8A", img: "assets/img/ast-sho-02.webp" }
       ],
       gallery: [],
-      related: ["AST-SHO-01", "AST-BAG-01", "AST-TOP-02", "AST-HDC-01"]
+      related: ["AST-SHO-01", "AST-SHO-04", "AST-BAG-01", "AST-TOP-02"]
+    },
+    {
+      sku: "AST-SHO-03",
+      name: "스피드윙 다이얼 프로 — 화이트 코랄핑크",
+      enName: "Speedwing Dial Pro — White Coral Pink",
+      category: "shoes",
+      categoryLabel: "탁구화",
+      grade: "COURT LIFE",
+      price: 165000,
+      sizes: ["225", "230", "235", "240", "245", "250", "255", "260", "265", "270", "275", "280", "285"],
+      sizeType: "shoes",
+      sizeSummary: "225~285mm (260g)",
+      specShort: "퓨어 화이트 어퍼 · 코랄핑크 5-Bar 케이지 · 논마킹 솔",
+      fabric: "퓨어 화이트 통기 메쉬 + 코랄핑크 TPU 5-Bar 케이지 + 논마킹 코랄 HEXA-GRIP 솔",
+      features: [
+        "26/27 신규 정식 출시 — 화사한 퓨어 화이트 어퍼와 비비드 코랄핑크 5-Bar 케이지",
+        "225mm부터 전개되어 여성 동호인 및 커플 탁구화로 압도적 선호도",
+        "1mm 정밀 다이얼로 경기 중 신발끈 풀림 걱정 없이 즉각 피팅",
+        "체육관 마루에 자국을 남기지 않는 고접지 논마킹(Non-Marking) 코랄 아웃솔"
+      ],
+      badge: "NEW",
+      popularity: 94,
+      colors: [
+        { name: "퓨어 화이트 × 코랄핑크", hex: "#FB7185", img: "assets/img/ast-sho-03.webp" }
+      ],
+      gallery: [],
+      related: ["AST-SHO-04", "AST-SKT-02", "AST-TOP-05", "AST-SHO-01"]
+    },
+    {
+      sku: "AST-SHO-04",
+      name: "스피드윙 다이얼 프로 — 화이트 볼트라임",
+      enName: "Speedwing Dial Pro — White Volt Lime",
+      category: "shoes",
+      categoryLabel: "탁구화",
+      grade: "PRO TOUR",
+      price: 165000,
+      sizes: ["230", "235", "240", "245", "250", "255", "260", "265", "270", "275", "280", "285", "290"],
+      sizeType: "shoes",
+      sizeSummary: "230~290mm (260g)",
+      specShort: "퓨어 화이트 × 볼트라임 패딩 · 시안 5-Bar 케이지",
+      fabric: "퓨어 화이트 메쉬 + 시안 TPU 5-Bar 케이지 + 볼트라임 논마킹 HEXA-GRIP 솔",
+      features: [
+        "26/27 신규 정식 출시 — 퓨어 화이트 어퍼에 아스트로 시안 5-Bar & 볼트라임 발목 패딩",
+        "260g 경량 밸런스와 와이어 다이얼 시스템으로 강력한 측면 지지력 제공",
+        "시안·민트·블루 계열 애즈트리 프로 저지 및 쇼츠와 완벽한 토너먼트 매칭",
+        "코트 마찰력을 극대화한 볼트라임 × 시안 듀얼 논마킹 아웃솔"
+      ],
+      badge: "NEW",
+      popularity: 95,
+      colors: [
+        { name: "퓨어 화이트 × 볼트라임·시안", hex: "#84CC16", img: "assets/img/ast-sho-04.webp" }
+      ],
+      gallery: [],
+      related: ["AST-SHO-01", "AST-SHO-03", "AST-TOP-01", "AST-SHT-01"]
     },
 
-    // 7. 백팩 (2종)
+    // ==================== 7. 백팩 (2종 — 2컬러 확장 + 오픈 뷰) ====================
     {
       sku: "AST-BAG-01",
       name: "프로 투어 35L 스퀘어 라커 백팩",
@@ -505,21 +709,25 @@ window.ASTREE_DATA = {
       price: 135000,
       sizes: ["FREE (35L · 33×52×22cm)"],
       sizeType: "free",
-      sizeSummary: "35L (하단 슈 개러지)",
-      specShort: "독립 신발 수납함 + 라켓 2자루 패딩 슬리브",
+      sizeSummary: "35L (하단 슈 개러지 · 2컬러)",
+      specShort: "독립 신발 수납함 + 라켓 2자루 패딩 슬리브 · 2컬러 확장",
       fabric: "900D 발수 코팅 발리스틱 폴리 + 3D 에어메쉬 등판",
       features: [
+        "26/27 2컬러 확장 — ① 매트 옵시디언 블랙×시안 ② 로얄 스틸 코발트×볼트라임",
         "하단 독립 통풍 슈 개러지(신발 수납칸)로 탁구화와 의류를 완벽 분리",
         "충격 보호 폼이 내장된 라켓 2자루 전용 패딩 수납공간",
-        "1박 2일 전국 오픈대회 원정 짐까지 한 번에 들어가는 35L 대용량 스퀘어 쉐입",
-        "바닥 방수 원단 및 캐리어 결합 스트랩 기본 적용"
+        "1박 2일 전국 오픈대회 원정 짐까지 한 번에 들어가는 35L 대용량 스퀘어 쉐입"
       ],
-      badge: "BEST",
-      popularity: 93,
+      badge: "BEST · 2컬러",
+      popularity: 95,
       colors: [
-        { name: "제트 블랙 × 아스트로 시안", hex: "#0F172A", img: "assets/img/ast-bag-01.webp" }
+        { name: "매트 옵시디언 블랙 × 시안", hex: "#0F172A", img: "assets/img/ast-bag-01-c1.webp" },
+        { name: "로얄 스틸 코발트 × 볼트라임", hex: "#1D4ED8", img: "assets/img/ast-bag-01-c2.webp" }
       ],
-      gallery: [],
+      gallery: [
+        { label: "2컬러 전체 라인업", img: "assets/img/ast-bag-01-lineup.webp" },
+        { label: "하단 신발 수납함 & 라켓 2자루 수납 오픈 뷰", img: "assets/img/ast-bag-01-open.webp" }
+      ],
       related: ["AST-SHO-01", "AST-HDC-01", "AST-TRK-01", "AST-BAG-02"]
     },
     {
@@ -532,24 +740,29 @@ window.ASTREE_DATA = {
       price: 95000,
       sizes: ["FREE (26L · 760g)"],
       sizeType: "free",
-      sizeSummary: "26L 초경량 760g",
-      specShort: "760g 초경량 · 라켓+16\" 노트북 듀얼 수납",
+      sizeSummary: "26L 초경량 760g · 2컬러",
+      specShort: "760g 초경량 · 라켓+16\" 노트북 듀얼 수납 · 2컬러 확장",
       fabric: "600D 경량 멜란지 방수 원단",
       features: [
+        "26/27 2컬러 확장 — ① 브라이트 스카이 세룰리안×실버 ② 딥 티타늄 네이비×차콜",
         "출근·등교 후 바로 탁구장으로 이동하는 직장인·학생을 위한 듀얼 설계",
         "라켓 케이스 수납부와 16인치 노트북 보호 슬리브 분리 구성",
-        "760g 초경량 무게로 어깨 피로도 최소화 + 양측 텀블러 포켓",
-        "단정한 딥네이비 톤에 세련된 시안 5-BAR 로고 자수"
+        "760g 초경량 무게로 어깨 피로도 최소화 + 측면 텀블러 포켓"
       ],
-      popularity: 87,
+      badge: "2컬러 확장",
+      popularity: 89,
       colors: [
-        { name: "딥 네이비 × 아스트로 시안", hex: "#1E293B", img: "assets/img/ast-bag-02.webp" }
+        { name: "브라이트 스카이 세룰리안 × 실버", hex: "#38BDF8", img: "assets/img/ast-bag-02-c1.webp" },
+        { name: "딥 티타늄 네이비 × 차콜", hex: "#1E293B", img: "assets/img/ast-bag-02-c2.webp" }
       ],
-      gallery: [],
+      gallery: [
+        { label: "2컬러 전체 라인업", img: "assets/img/ast-bag-02-lineup.webp" },
+        { label: "라켓 + 16인치 노트북 내부 수납 오픈 뷰", img: "assets/img/ast-bag-02-open.webp" }
+      ],
       related: ["AST-BAG-01", "AST-SFC-02", "AST-CRB-01", "AST-TOP-04"]
     },
 
-    // 8. 크로스백 (2종)
+    // ==================== 8. 크로스백 (2종) ====================
     {
       sku: "AST-CRB-01",
       name: "코트 컴팩트 메신저 크로스백",
@@ -586,24 +799,29 @@ window.ASTREE_DATA = {
       price: 58000,
       sizes: ["FREE (8.5L · 360g)"],
       sizeType: "free",
-      sizeSummary: "8.5L / 360g",
-      specShort: "360g 초경량 슬링 · 라켓 1자루+공 전용 포켓",
+      sizeSummary: "8.5L / 360g · 2컬러",
+      specShort: "360g 초경량 슬링 · 라켓 1자루+공 전용 포켓 · 2컬러 확장",
       fabric: "경량 방수 옥스포드 + 통기성 3D 메쉬 슬링 패드",
       features: [
+        "26/27 2컬러 확장 — ① 딥 티타늄 네이비×시안 ② 에메랄드 아쿠아 틸×볼트",
         "가볍게 레슨·동네 탁구장 갈 때 최적화된 8.5L 컴팩트 슬링백",
         "전면 탁구공 전용 퀵포켓 및 내부 라켓 고정 밴드 내장",
-        "좌/우 어깨 방향 전환 가능한 D링 클립 설계",
-        "360g 가벼운 무게와 합리적인 58,000원 가격"
+        "좌/우 어깨 방향 전환 가능한 D링 클립 설계 + 360g 초경량"
       ],
-      popularity: 82,
+      badge: "2컬러 확장",
+      popularity: 85,
       colors: [
-        { name: "미드나잇 네이비 × 아스트로 시안", hex: "#1E3A5F", img: "assets/img/ast-crb-02.webp" }
+        { name: "딥 티타늄 네이비 × 시안", hex: "#1E3A5F", img: "assets/img/ast-crb-02-c1.webp" },
+        { name: "에메랄드 아쿠아 틸 × 볼트", hex: "#0D9488", img: "assets/img/ast-crb-02-c2.webp" }
       ],
-      gallery: [],
+      gallery: [
+        { label: "2컬러 전체 라인업", img: "assets/img/ast-crb-02-lineup.webp" },
+        { label: "라켓 & 탁구공 전용 포켓 오픈 뷰", img: "assets/img/ast-crb-02-open.webp" }
+      ],
       related: ["AST-CRB-01", "AST-SFC-02", "AST-TOP-05", "AST-SHT-02"]
     },
 
-    // 9. 플라스틱 4각 하드케이스 (4종)
+    // ==================== 9. 플라스틱 4각 하드케이스 (4종) ====================
     {
       sku: "AST-HDC-01",
       name: "펄스 웨이브 4각 하드케이스 — 카본 블랙",
@@ -710,7 +928,7 @@ window.ASTREE_DATA = {
       related: ["AST-HDC-01", "AST-HDC-03", "AST-TOP-05", "AST-SKT-02"]
     },
 
-    // 10. 라켓용 조롱박 천케이스 (4종)
+    // ==================== 10. 라켓용 조롱박 천케이스 (4종) ====================
     {
       sku: "AST-SFC-01",
       name: "이클립스 사선포켓 천케이스 — 에메랄드 & 탠저린",
@@ -817,11 +1035,11 @@ window.ASTREE_DATA = {
     }
   ],
 
-  // Smart Store Native Special Package Products (Replaces non-native JS quote slider!)
+  // Smart Store Native Special Package Products (p.19 AST-TEAM STUDIO)
   clubPackages: [
     {
       sku: "AST-CLUB-SET2",
-      name: "[8벌↑ 단체전용] CLUB 스타터 2종 세트 (상의 + 하의/스코트)",
+      name: "[8벌↑ 단체전용] CLUB 스타터 2종 세트 (유니폼 상의 + 반바지/스커트)",
       enName: "AST-TEAM STUDIO Club Starter 2-Piece Team Package",
       category: "club",
       categoryLabel: "클럽 단체복",
@@ -832,25 +1050,25 @@ window.ASTREE_DATA = {
       sizes: ["단체 8~14벌 (톡톡 시안접수)", "단체 15~29벌", "단체 30벌 이상"],
       sizeType: "unisex_top",
       sizeSummary: "8벌↑ · 남녀 혼성·사이즈 자유",
-      specShort: "상의 5종 택1 + 쇼츠/스코트 택1 · 등판 2단 마킹 무상",
+      specShort: "브라이트 4색 상의 + 반바지/스커트 · 등판 2단 마킹 무상",
       fabric: "AST-TOP-01~05 + AST-SHT-01/02 또는 AST-SKT-01/02 자유 조합 (정상가 110,000원 기준 15% 할인)",
       features: [
         "8벌 이상 주문 시 등판 2단 마킹(지역명+클럽명) 완전 무상 지원",
         "클럽 로고·마킹 데이터 영구 보관 — 추후 신입회원 1벌 추가 시에도 동일 단체 할인가 보장",
-        "남성 쇼츠 + 여성 이너쇼츠 스코트 혼성 조합 및 85~115 전 사이즈 자유 구성",
-        "시안 확정 후 영업일 4~5일 빠른 출고 (네이버 톡톡으로 명단 접수)"
+        "남성 반바지 + 여성 스커트 혼성 조합 및 85~115 전 사이즈 자유 구성",
+        "3만원대 기본티(AST-TOP-06/07) 10벌↑ 주문 시 등판 1도 클럽 로고 인쇄 무상"
       ],
       badge: "15%↓ 단체인기",
       colors: [
-        { name: "AST-TOP-04 클럽 아치-V + 쇼츠 세트", hex: "#2563EB", img: "assets/img/ast-top-04-lineup.webp" },
-        { name: "AST-TOP-01 시그니처 5-BAR + 쇼츠 세트", hex: "#00B4E6", img: "assets/img/ast-top-01-lineup.webp" },
-        { name: "AST-TOP-02 소닉 프리즘 + 쇼츠 세트", hex: "#0EA5E9", img: "assets/img/ast-top-02-lineup.webp" }
+        { name: "AST-TOP-04 클럽 아치-V + 반바지/스커트 세트", hex: "#2563EB", img: "assets/img/ast-top-04-lineup.webp" },
+        { name: "AST-TOP-01 시그니처 5-BAR + 반바지/스커트 세트", hex: "#00B4E6", img: "assets/img/ast-top-01-lineup.webp" },
+        { name: "AST-TOP-06 에센셜 기본티 10벌↑ 아카데미 보급형", hex: "#1D4ED8", img: "assets/img/ast-top-06-lineup.webp" }
       ],
       gallery: [
-        { label: "반바지 3컬러", img: "assets/img/ast-sht-01-lineup.webp" },
-        { label: "여성 스코트", img: "assets/img/ast-skt-01.webp" }
+        { label: "반바지 4.0\" 3컬러", img: "assets/img/ast-sht-01-lineup.webp" },
+        { label: "여성 스커트", img: "assets/img/ast-skt-01.webp" }
       ],
-      related: ["AST-TOP-04", "AST-TOP-01", "AST-SHT-02", "AST-SKT-01"]
+      related: ["AST-TOP-04", "AST-TOP-06", "AST-SHT-01", "AST-SKT-01"]
     },
     {
       sku: "AST-CLUB-SET3",
@@ -865,7 +1083,7 @@ window.ASTREE_DATA = {
       sizes: ["단체 8~14세트", "단체 15~29세트", "단체 30세트 이상"],
       sizeType: "unisex_top",
       sizeSummary: "8세트↑ · UV 이니셜 각인 포함",
-      specShort: "프로 상의 + 경기 하의/스코트 + 4각 하드케이스 풀패키지",
+      specShort: "프로 상의 + 경기 하의/스커트 + 4각 하드케이스 풀패키지",
       fabric: "AST-TOP-01/02/03 + AST-SHT-01/SKT-01 + AST-HDC-01~04 (정상가 174,000원 기준 18% 할인)",
       features: [
         "전국 오픈대회·시도 대표팀 출전에 최적화된 3종 풀장비 통일 패키지",
@@ -886,7 +1104,7 @@ window.ASTREE_DATA = {
     },
     {
       sku: "AST-CLUB-PRIZE",
-      name: "[대회 시상품 특가] 오픈대회·협회장기 케이스/크로스백 대량 패키지",
+      name: "[대회 시상품 특가] 오픈대회·협회장기 케이스/2색 백팩·슬링백 대량 패키지",
       enName: "Tournament Prize Bulk Package (30 / 50 / 100 pcs)",
       category: "club",
       categoryLabel: "클럽 단체복",
@@ -897,29 +1115,29 @@ window.ASTREE_DATA = {
       sizes: ["30개 패키지 (25%↓)", "50개 패키지 (30%↓)", "100개 이상 (35%↓)"],
       sizeType: "free",
       sizeSummary: "30 / 50 / 100개 구간별 특가",
-      specShort: "하드케이스·천케이스·크로스백 시상품 전용 특가 (개당 단가)",
-      fabric: "AST-HDC-01~04 / AST-SFC-01~04 / AST-CRB-01~02 혼합 구성 가능 (표기가는 36,000원 하드케이스 25% 할인가 기준)",
+      specShort: "하드·천케이스 / 2색 백팩·슬링백 시상품 전용 특가 (개당 단가)",
+      fabric: "AST-HDC-01~04 / AST-SFC-01~04 / AST-BAG-01~02 / AST-CRB-01~02 혼합 구성 가능",
       features: [
         "30개 25% · 50개 30% · 100개 35% 투명한 구간별 협회장기·오픈대회 특별 할인",
-        "우승/준우승/3위/장려상 등급별(크로스백·하드케이스·천케이스) 혼합 구성 가능",
+        "우승/준우승/3위/장려상 등급별(2색 백팩·슬링백·하드케이스·천케이스) 혼합 구성 가능",
         "세금계산서·현금영수증·단체 거래명세서 즉시 발행",
         "시안/수량 확정 후 영업일 4~5일 안전 택배 출고"
       ],
       badge: "최대 35%↓",
       colors: [
         { name: "4각 하드케이스 4종 혼합", hex: "#0D9488", img: "assets/img/ast-hdc-03.webp" },
-        { name: "코트 컴팩트 크로스백 (우승 시상품)", hex: "#111827", img: "assets/img/ast-crb-01.webp" },
+        { name: "2색 백팩 · 슬링백 (우승 시상품)", hex: "#1D4ED8", img: "assets/img/ast-bag-01-lineup.webp" },
         { name: "조롱박 천케이스 4종 혼합", hex: "#0F766E", img: "assets/img/ast-sfc-01.webp" }
       ],
       gallery: [
-        { label: "카본 하드케이스", img: "assets/img/ast-hdc-01.webp" },
+        { label: "2색 슬링 크로스백", img: "assets/img/ast-crb-02-lineup.webp" },
         { label: "사파이어 하드케이스", img: "assets/img/ast-hdc-02.webp" }
       ],
-      related: ["AST-HDC-03", "AST-HDC-01", "AST-SFC-04", "AST-CRB-01"]
+      related: ["AST-HDC-03", "AST-BAG-01", "AST-CRB-02", "AST-SFC-04"]
     }
   ],
 
-  // Real ASTREE Blade Product (Navigates to real detail page too!)
+  // Real ASTREE Blade Product
   bladeProduct: {
     sku: "AST-BLD-MARU",
     name: "애즈트리 마루 Sensitive 5겹 순목 블레이드",
@@ -961,64 +1179,63 @@ window.ASTREE_DATA = {
     },
     {
       level: "LV.2 중급 · 동호회 실전",
-      tag: "풋워크 · 논슬립 그립",
+      tag: "풋워크 · 4종 라인업",
       title: "스피드윙 다이얼 프로 탁구화",
-      desc: "1mm 미세 조절 다이얼과 천연 생고무 HEXA-GRIP 아웃솔로 랠리 안정성과 빠른 전환을 지원합니다.",
-      img: "assets/img/ast-sho-01.webp",
-      spec: "230~290mm · 265g · 3컬러 선택",
+      desc: "1mm 미세 조절 다이얼과 논마킹 HEXA-GRIP 아웃솔. 옵시디언 블랙부터 화이트 코랄·볼트라임까지 전개.",
+      img: "assets/img/ast-sho-04.webp",
+      spec: "225~290mm · 260~265g · 4종 전개",
       badge: "BEST FOOTWEAR",
-      targetSku: "AST-SHO-01"
+      targetSku: "AST-SHO-04"
     },
     {
       level: "LV.3 상급 · 토너먼트 원정",
-      tag: "라켓 보호 · 35L 수납",
-      title: "펄스 웨이브 하드케이스 + 35L 라커 백팩",
-      desc: "고가 카본 블레이드와 러버를 충격에서 지키는 ABS/PC 하드쉘 케이스와 하단 신발 수납 라커 백팩.",
-      img: "assets/img/ast-bag-01.webp",
+      tag: "라켓 보호 · 35L 2컬러",
+      title: "프로 투어 35L 스퀘어 라커 백팩",
+      desc: "하단 독립 신발 수납함과 라켓 2자루 패딩 슬리브. 블랙×시안과 로얄 스틸 코발트 2컬러 확장 출시.",
+      img: "assets/img/ast-bag-01-lineup.webp",
       spec: "35L 슈 개러지 · 라켓 2자루 패딩",
       badge: "PRO TOUR GEAR",
       targetSku: "AST-BAG-01"
     }
   ],
 
+  // Official Page 19 Size Charts from 2026/27 Master Catalog
   sizeCharts: {
     unisex_top: {
-      title: "Unisex 탁구 상의 · 트레이닝 · 자켓 공식 실측표 (cm)",
+      title: "남녀공용 유니폼 상의(프로 4색 · 기본티 3색) · 트레이닝 · 아우터 실측표 (cm)",
       headers: ["사이즈", "85(XS)", "90(S)", "95(M)", "100(L)", "105(XL)", "110(2XL)", "115(3XL)"],
       rows: [
-        ["가슴둘레", "94", "99", "104", "109", "115", "121", "127"],
-        ["총장", "63", "66", "69", "71", "73", "75", "77"],
-        ["어깨너비", "42", "44", "46", "48", "50", "52", "54"],
-        ["권장 신장", "155~163", "162~170", "168~176", "174~182", "178~186", "182~190", "185~194"]
+        ["가슴둘레", "92", "97", "102", "107", "112", "118", "124"],
+        ["상의 총장", "63", "66", "69", "71.5", "74", "76.5", "78.5"],
+        ["허리둘레(하의 참고)", "66~72", "71~77", "76~82", "81~87", "86~92", "91~98", "97~104"]
       ]
     },
     unisex_bottom: {
-      title: "Unisex 경기 쇼츠 / 반바지 공식 실측표 (cm)",
-      headers: ["사이즈", "S(85)", "M(90)", "L(95)", "XL(100)", "2XL(105)", "3XL(110)"],
+      title: "유니폼 하의 — 남녀공용 반바지 (4.0\" 프로 · 6.5\" 클럽) 실측표 (cm)",
+      headers: ["사이즈", "85(XS)", "90(S)", "95(M)", "100(L)", "105(XL)", "110(2XL)", "115(3XL)"],
       rows: [
-        ["허리(인치)", "27~28", "29~30", "31~32", "33~34", "35~36", "37~39"],
-        ["허리단면(이완)", "34", "36.5", "39", "41.5", "44", "47"],
-        ["총장 (5.5\" 프로)", "41", "42.5", "44", "45.5", "47", "48.5"],
-        ["총장 (6.5\" 클럽)", "44", "45.5", "47", "48.5", "50", "51.5"]
+        ["허리둘레(밴드)", "66~72", "71~77", "76~82", "81~87", "86~92", "91~98", "97~104"],
+        ["AST-SHT-01 (4.0\" 프로)", "37.5", "39.0", "40.5", "42.0", "43.5", "45.0", "46.5"],
+        ["AST-SHT-02 (6.5\" 클럽)", "43.0", "44.5", "46.0", "47.5", "49.0", "50.5", "52.0"]
       ]
     },
     women_skort: {
-      title: "Women 이너내장 탁구 치마 / 스코트 공식 실측표 (cm)",
-      headers: ["사이즈", "WS(55)", "WM(66)", "WL(77)", "WXL(88)", "W2XL(99)"],
+      title: "유니폼 하의 — 여성 전용 탁구 스커트 (AST-SKT-01 / 02) 실측표 (cm)",
+      headers: ["사이즈", "WS(85/55)", "WM(90/66)", "WL(95/77)", "WXL(100/88)", "W2XL(105)"],
       rows: [
-        ["허리단면", "31", "33.5", "36", "38.5", "41"],
-        ["엉덩이둘레", "88", "93", "98", "103", "108"],
-        ["스커트 총장", "34", "35.5", "37", "38.5", "40"],
-        ["권장 체형", "44~55", "55반~66", "66반~77", "77반~88", "88반~99"]
+        ["허리둘레(밴드)", "64~72", "68~76", "73~81", "78~86", "83~92"],
+        ["스커트 총장", "34.0", "35.0", "36.0", "37.0", "37.5"],
+        ["내장 이너바지 인심", "10.5", "11.0", "11.5", "12.0", "12.5"]
       ]
     },
     shoes: {
-      title: "탁구화 공식 사이즈 가이드 (mm)",
-      headers: ["표기(mm)", "225", "230", "240", "250", "260", "270", "280", "290"],
+      title: "탁구화 4종 공식 사이즈 가이드 (mm)",
+      headers: ["모델 / 표기(mm)", "225", "230", "240", "250", "260", "270", "280", "285", "290"],
       rows: [
-        ["AST-SHO-01 (다이얼)", "-", "O", "O", "O", "O (265g)", "O", "O", "O"],
-        ["AST-SHO-02 (레이스)", "O", "O", "O", "O", "O (228g)", "O", "O", "O"],
-        ["발볼 핏 안내", "표준~와이드 2.5E (발볼이 넓으시면 +5mm 권장)", "", "", "", "", "", "", ""]
+        ["AST-SHO-01 (블랙 다이얼)", "-", "O", "O", "O", "O (265g)", "O", "O", "O", "O"],
+        ["AST-SHO-02 (코발트 레이스)", "O", "O", "O", "O", "O (228g)", "O", "O", "O", "O"],
+        ["AST-SHO-03 (화이트 코랄)", "O", "O", "O", "O", "O (260g)", "O", "O", "O", "-"],
+        ["AST-SHO-04 (화이트 볼트)", "-", "O", "O", "O", "O (260g)", "O", "O", "O", "O"]
       ]
     }
   }
