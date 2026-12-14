@@ -2,6 +2,12 @@
   const DATA = window.ASTREE_DATA;
   const fmt = (n) => Number(n).toLocaleString("ko-KR") + "원";
 
+  const ALL_ITEMS = [
+    ...DATA.products,
+    ...DATA.clubPackages,
+    DATA.bladeProduct
+  ];
+
   const GROUP_MAP = {
     apparel_group: ["top", "shorts", "skort", "tracksuit", "outer"],
     outerwear_group: ["tracksuit", "outer"],
@@ -11,8 +17,8 @@
   };
 
   const GROUP_LABEL = {
-    all: "2026/27 전제품 공식 라인업",
-    apparel_group: "탁구의류 전체 라인업 (12종)",
+    all: "2026/27 전체상품 (26종)",
+    apparel_group: "탁구의류 전체 (12종)",
     outerwear_group: "트레이닝복 · 자켓 · 후리스 (3종)",
     bags_group: "백팩 · 크로스백 (4종)",
     cases_group: "4각 하드케이스 · 조롱박 천케이스 (8종)",
@@ -20,21 +26,19 @@
   };
 
   const state = {
+    view: "home", // "home" | "detail"
+    currentSku: null,
     category: "all",
     grade: "all",
     sort: "catalog",
     query: "",
-    activeColorBySku: {},
+    heroIdx: 0,
+    subscribed: false,
     cart: [],
-    modalSku: null,
-    modalColorIdx: 0,
-    modalSizeIdx: 0,
-    clubPkg: "starter",
-    specTab: "all26"
+    pdpColorIdx: 0,
+    pdpSizeIdx: 0,
+    pdpQty: 1
   };
-
-  // Pre-seed 0-based active color
-  DATA.products.forEach((p) => { state.activeColorBySku[p.sku] = 0; });
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -53,86 +57,144 @@
     return "life";
   }
 
-  function getProduct(sku) {
-    return DATA.products.find((p) => p.sku === sku);
+  function getItem(sku) {
+    return ALL_ITEMS.find((p) => p.sku === sku);
   }
 
-  // ---------- 1. Mega Dropdown Menu (Hover + Click Friendly) ----------
-  function closeAllMega() {
-    $$(".nav-item.has-mega.open").forEach((li) => li.classList.remove("open"));
+  // ---------- 1. Hash Router (Home <-> Full-Page Product Detail View, ZERO Popups!) ----------
+  function navigateToProduct(sku) {
+    const item = getItem(sku);
+    if (!item) return;
+    closeAllDropdowns();
+    $("#searchSuggest").classList.remove("open");
+    $("#mobileDrawer").classList.remove("open");
+
+    state.view = "detail";
+    state.currentSku = sku;
+    state.pdpColorIdx = 0;
+    state.pdpSizeIdx = item.sizes.length > 2 ? 2 : 0;
+    state.pdpQty = 1;
+
+    if (location.hash !== `#product/${sku}`) {
+      history.pushState({ view: "detail", sku }, "", `#product/${sku}`);
+    }
+    renderView();
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  function initMegaMenu() {
-    const items = $$(".nav-item.has-mega");
+  function navigateToHome(opts = {}) {
+    closeAllDropdowns();
+    $("#mobileDrawer").classList.remove("open");
+    state.view = "home";
+    state.currentSku = null;
+
+    if (opts.category) {
+      state.category = opts.category;
+      updateTopNavActive(opts.category);
+      renderCatTabs();
+      renderQuickTiles();
+      renderProducts();
+    }
+
+    if (location.hash.startsWith("#product/")) {
+      history.pushState({ view: "home" }, "", "#home");
+    }
+    renderView();
+
+    if (opts.scrollId) {
+      setTimeout(() => scrollToId(opts.scrollId), 30);
+    } else if (opts.top) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function renderView() {
+    const homeEl = $("#homeView");
+    const detailEl = $("#detailView");
+    if (state.view === "detail" && state.currentSku) {
+      homeEl.classList.add("hidden");
+      detailEl.classList.add("active");
+      renderDetailPage(getItem(state.currentSku));
+    } else {
+      detailEl.classList.remove("active");
+      homeEl.classList.remove("hidden");
+    }
+  }
+
+  function syncFromHash() {
+    const h = decodeURIComponent(location.hash || "");
+    if (h.startsWith("#product/")) {
+      const sku = h.replace("#product/", "").trim();
+      const item = getItem(sku);
+      if (item) {
+        state.view = "detail";
+        state.currentSku = sku;
+        state.pdpColorIdx = 0;
+        state.pdpSizeIdx = item.sizes.length > 2 ? 2 : 0;
+        state.pdpQty = 1;
+        renderView();
+        window.scrollTo({ top: 0, behavior: "instant" });
+        return;
+      }
+    }
+    state.view = "home";
+    state.currentSku = null;
+    renderView();
+  }
+
+  function scrollToId(id) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const y = target.getBoundingClientRect().top + window.scrollY - 126;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+  }
+
+  // ---------- 2. Smart Store Native Dropdown Menu (Text-only, ZERO Prices) ----------
+  function closeAllDropdowns() {
+    $$(".nav-item.has-dd.open").forEach((li) => li.classList.remove("open"));
+  }
+
+  function initDropdowns() {
+    const items = $$(".nav-item.has-dd");
     let closeTimer = null;
 
     items.forEach((li) => {
       li.addEventListener("mouseenter", () => {
         clearTimeout(closeTimer);
-        closeAllMega();
+        closeAllDropdowns();
         li.classList.add("open");
       });
       li.addEventListener("mouseleave", () => {
-        closeTimer = setTimeout(() => li.classList.remove("open"), 140);
+        closeTimer = setTimeout(() => li.classList.remove("open"), 130);
       });
+
       const trigger = $(".nav-trigger", li);
-      trigger.addEventListener("click", (e) => {
-        // Clicking top trigger both toggles mega or filters smoothly
-        const wasOpen = li.classList.contains("open");
-        closeAllMega();
-        if (!wasOpen) {
-          li.classList.add("open");
-        }
+      trigger.addEventListener("click", () => {
         const f = trigger.dataset.navFilter;
         const sc = trigger.dataset.scroll;
-        if (f) {
-          applyCategory(f, true);
-        } else if (sc) {
-          scrollToId(sc);
-        }
+        if (f) navigateToHome({ category: f, scrollId: "catalogSection" });
+        else if (sc) navigateToHome({ scrollId: sc });
       });
     });
 
     document.addEventListener("click", (e) => {
-      if (!e.target.closest(".nav-bar")) closeAllMega();
+      if (!e.target.closest(".nav-bar")) closeAllDropdowns();
       if (!e.target.closest(".search-wrap")) $("#searchSuggest").classList.remove("open");
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        closeAllMega();
-        closeModal();
+        closeAllDropdowns();
         closeCart();
         $("#mobileDrawer").classList.remove("open");
       }
     });
   }
 
-  // ---------- 2. Navigation & Scroll Wiring ----------
-  function scrollToId(id) {
-    const target = document.getElementById(id);
-    if (!target) return;
-    const y = target.getBoundingClientRect().top + window.scrollY - 128;
-    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-  }
-
-  function applyCategory(catId, doScroll = false) {
-    state.category = catId;
-    closeAllMega();
-    renderCatTabs();
-    renderQuickTiles();
-    renderProducts();
-    updateTopNavActive(catId);
-    if (doScroll) scrollToId("catalogSection");
-  }
-
   function updateTopNavActive(catId) {
     $$(".nav-trigger").forEach((btn) => btn.classList.remove("active"));
     const direct = $(`.nav-trigger[data-nav-filter="${catId}"]`);
-    if (direct) {
-      direct.classList.add("active");
-      return;
-    }
+    if (direct) { direct.classList.add("active"); return; }
     if (GROUP_MAP.apparel_group.includes(catId) || catId === "outerwear_group") {
       $(`.nav-trigger[data-nav-filter="apparel_group"]`)?.classList.add("active");
     } else if (GROUP_MAP.gear_group.includes(catId) || catId === "bags_group" || catId === "cases_group") {
@@ -142,30 +204,24 @@
 
   function initGlobalDelegates() {
     document.body.addEventListener("click", (e) => {
-      const navBtn = e.target.closest("[data-nav-filter]");
-      if (navBtn && !navBtn.closest(".nav-item.has-mega > .nav-trigger")) {
+      const goSku = e.target.closest("[data-go-sku]");
+      if (goSku) {
         e.preventDefault();
-        applyCategory(navBtn.dataset.navFilter, true);
-        $("#mobileDrawer").classList.remove("open");
+        navigateToProduct(goSku.dataset.goSku);
         return;
       }
 
-      const openSkuEl = e.target.closest("[data-open-sku]");
-      if (openSkuEl) {
+      const navBtn = e.target.closest("[data-nav-filter]");
+      if (navBtn && !navBtn.closest(".nav-item.has-dd > .nav-trigger")) {
         e.preventDefault();
-        closeAllMega();
-        openModal(openSkuEl.dataset.openSku);
-        $("#mobileDrawer").classList.remove("open");
+        navigateToHome({ category: navBtn.dataset.navFilter, scrollId: "catalogSection" });
         return;
       }
 
       const scrollBtn = e.target.closest("[data-scroll]");
-      if (scrollBtn && !scrollBtn.closest(".nav-item.has-mega > .nav-trigger")) {
+      if (scrollBtn && !scrollBtn.closest(".nav-item.has-dd > .nav-trigger")) {
         e.preventDefault();
-        closeAllMega();
-        scrollToId(scrollBtn.dataset.scroll);
-        $("#mobileDrawer").classList.remove("open");
-        return;
+        navigateToHome({ scrollId: scrollBtn.dataset.scroll });
       }
     });
 
@@ -176,12 +232,25 @@
       $("#globalSearch").value = "";
       $("#searchClearBtn").classList.remove("visible");
       $$(".grade-pill").forEach((b) => b.classList.toggle("active", b.dataset.grade === "all"));
-      applyCategory("all", false);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      navigateToHome({ category: "all", top: true });
     });
+
+    // Smart Store Alert Subscription (알림받기 2,000원 쿠폰)
+    function toggleNotify() {
+      state.subscribed = !state.subscribed;
+      const nBtn = $("#notifyBtn");
+      const cBtn = $("#couponClaimBtn");
+      nBtn.classList.toggle("subscribed", state.subscribed);
+      nBtn.innerHTML = state.subscribed ? "<span>✓ 알림받는 중</span>" : "<span>+ 알림받기</span>";
+      cBtn.classList.toggle("claimed", state.subscribed);
+      cBtn.textContent = state.subscribed ? "2,000원 쿠폰 발급완료 ✓" : "알림받고 쿠폰받기";
+      showToast(state.subscribed ? "스토어 알림받기 완료! 2,000원 쿠폰이 발급되었습니다." : "스토어 알림받기가 해제되었습니다.");
+    }
+    $("#notifyBtn").addEventListener("click", toggleNotify);
+    $("#couponClaimBtn").addEventListener("click", toggleNotify);
   }
 
-  // ---------- 3. Live Search ----------
+  // ---------- 3. Store Search (Clicking suggestion -> Dedicated Detail Page!) ----------
   function initSearch() {
     const input = $("#globalSearch");
     const clearBtn = $("#searchClearBtn");
@@ -196,21 +265,20 @@
         renderProducts();
         return;
       }
-      const matches = DATA.products.filter((p) => {
-        const hay = `${p.sku} ${p.name} ${p.enName} ${p.categoryLabel} ${p.grade} ${p.specShort} ${p.colors.map(c => c.name).join(" ")}`.toLowerCase();
+      const matches = ALL_ITEMS.filter((p) => {
+        const hay = `${p.sku} ${p.name} ${p.enName} ${p.categoryLabel} ${p.grade} ${p.specShort}`.toLowerCase();
         return hay.includes(q);
       });
       if (matches.length === 0) {
-        suggest.innerHTML = `<div style="padding:14px 16px;font-size:13px;color:#64748b;">'${input.value.trim()}'에 일치하는 상품이 없습니다.</div>`;
+        suggest.innerHTML = `<div style="padding:14px 16px;font-size:13px;color:#64748b;">'${input.value.trim()}' 검색 결과가 없습니다.</div>`;
       } else {
         suggest.innerHTML = matches.slice(0, 6).map((p) => `
-          <div class="suggest-item" data-open-sku="${p.sku}">
+          <div class="suggest-item" data-go-sku="${p.sku}">
             <img src="${p.colors[0].img}" alt="${p.name}" />
             <div class="suggest-meta">
               <div class="suggest-title">${p.name}</div>
-              <div class="suggest-sub">${p.sku} · ${p.categoryLabel} · ${p.grade}</div>
+              <div class="suggest-sub">${p.categoryLabel} · ${p.sku}</div>
             </div>
-            <div class="suggest-price">${fmt(p.price)}</div>
           </div>
         `).join("");
       }
@@ -221,19 +289,13 @@
       state.query = input.value.trim();
       suggest.classList.remove("open");
       if (state.query) {
-        state.category = "all";
-        renderCatTabs();
-        renderProducts();
-        scrollToId("catalogSection");
+        navigateToHome({ category: "all", scrollId: "catalogSection" });
       }
     }
 
     input.addEventListener("input", updateSuggest);
     input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        commitSearch();
-      }
+      if (e.key === "Enter") { e.preventDefault(); commitSearch(); }
     });
     $("#searchSubmitBtn").addEventListener("click", commitSearch);
     clearBtn.addEventListener("click", () => {
@@ -246,14 +308,43 @@
     });
   }
 
-  // ---------- 4. Quick Category Icon Bar ----------
+  // ---------- 4. Promotion Slide Hero (Smart Store Native 3-Slide Banner) ----------
+  function renderHeroSlide(idx) {
+    state.heroIdx = (idx + DATA.heroSlides.length) % DATA.heroSlides.length;
+    const s = DATA.heroSlides[state.heroIdx];
+    const primaryAttr = s.ctaType === "product" ? `data-go-sku="${s.ctaTarget}"` : `data-nav-filter="${s.ctaTarget}"`;
+    const secAttr = s.secondaryType === "product" ? `data-go-sku="${s.secondaryTarget}"` : `data-nav-filter="${s.secondaryTarget}"`;
+
+    $("#heroSlideCard").innerHTML = `
+      <div class="hero-content">
+        <span class="hero-eyebrow">${s.eyebrow}</span>
+        <h1 class="hero-title">${s.title}</h1>
+        <p class="hero-desc">${s.desc}</p>
+        <div class="hero-cta-row">
+          <button type="button" class="btn-primary" ${primaryAttr}>${s.ctaText} →</button>
+          <button type="button" class="btn-outline" ${secAttr}>${s.secondaryText}</button>
+        </div>
+      </div>
+      <div class="hero-visual ${s.contain ? "contain" : ""}" style="cursor:pointer;" ${primaryAttr}>
+        <img src="${s.img}" alt="${s.caption}" />
+        <div class="hero-caption-bar">${s.caption}</div>
+      </div>
+    `;
+
+    $("#heroDots").innerHTML = DATA.heroSlides.map((_, i) => `
+      <button type="button" class="hero-dot ${i === state.heroIdx ? "active" : ""}" data-hero-dot="${i}" aria-label="배너 ${i + 1}"></button>
+    `).join("");
+
+    $$("[data-hero-dot]", $("#heroDots")).forEach((dot) => {
+      dot.addEventListener("click", () => renderHeroSlide(Number(dot.dataset.heroDot)));
+    });
+  }
+
+  // ---------- 5. Quick Category Grid ----------
   function renderQuickTiles() {
-    const grid = $("#quickCatGrid");
-    grid.innerHTML = DATA.quickTiles.map((t) => {
+    $("#quickCatGrid").innerHTML = DATA.quickTiles.map((t) => {
       const active = t.filter && state.category === t.filter ? "active" : "";
-      const attr = t.action === "scroll-club"
-        ? `data-scroll="clubSection"`
-        : `data-nav-filter="${t.filter}"`;
+      const attr = t.action === "scroll-club" ? `data-scroll="clubSection"` : `data-nav-filter="${t.filter}"`;
       return `
         <button type="button" class="quick-tile ${active}" ${attr}>
           <div class="quick-thumb"><img src="${t.thumb}" alt="${t.label}" loading="lazy" /></div>
@@ -264,16 +355,66 @@
     }).join("");
   }
 
-  // ---------- 5. Category Tabs & Grade Filter & Product Grid ----------
+  // ---------- 6. Product Card Builder (100% Smart Store Native — NO card swatches, clicks -> Detail Page!) ----------
+  function buildProductCardHtml(p) {
+    const colorCountHtml = p.colors.length > 1
+      ? `<span class="color-count-pill">${p.colors.length}컬러</span>`
+      : `<span class="color-count-pill">${p.sku}</span>`;
+    const origHtml = p.originalPrice ? `<span class="card-orig-price">${fmt(p.originalPrice)}</span>` : "";
+    const shipTag = p.price >= 50000 ? `<span class="card-ship-tag">무료배송</span>` : "";
+
+    return `
+      <article class="product-card" data-go-sku="${p.sku}">
+        <div class="card-media">
+          <img src="${p.colors[0].img}" alt="${p.name}" loading="lazy" />
+          <div class="card-badges-top">
+            <span class="grade-tag ${gradeClass(p.grade)}">${p.grade}</span>
+            ${colorCountHtml}
+          </div>
+          ${p.badge ? `<span class="hot-ribbon">${p.badge}</span>` : ""}
+        </div>
+        <div class="card-body">
+          <div class="card-cat">${p.categoryLabel}</div>
+          <h3 class="card-title">${p.name}</h3>
+          <p class="card-spec">${p.specShort}</p>
+          <div class="card-price-row">
+            <div>
+              ${origHtml}
+              <span class="card-price">${Number(p.price).toLocaleString("ko-KR")}<span>원</span></span>
+            </div>
+            ${shipTag}
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderBest4() {
+    const top4 = ["AST-TOP-01", "AST-SHO-01", "AST-TOP-04", "AST-BAG-01"].map(getItem).filter(Boolean);
+    $("#bestGrid").innerHTML = top4.map(buildProductCardHtml).join("");
+  }
+
+  function renderClubPackages() {
+    $("#clubPkgGrid").innerHTML = DATA.clubPackages.map(buildProductCardHtml).join("");
+  }
+
+  // ---------- 7. Full Catalog Grid & Filters ----------
   function renderCatTabs() {
     const container = $("#catTabs");
-    container.innerHTML = DATA.categories.map((c) => {
-      const active = state.category === c.id ? "active" : "";
-      return `<button type="button" class="cat-tab ${active}" data-tab-cat="${c.id}">${c.short}<span class="cnt">${c.count}</span></button>`;
-    }).join("");
+    container.innerHTML = DATA.categories.map((c) => `
+      <button type="button" class="cat-tab ${state.category === c.id ? "active" : ""}" data-tab-cat="${c.id}">
+        ${c.short}<span class="cnt">${c.count}</span>
+      </button>
+    `).join("");
 
     $$("[data-tab-cat]", container).forEach((btn) => {
-      btn.addEventListener("click", () => applyCategory(btn.dataset.tabCat, false));
+      btn.addEventListener("click", () => {
+        state.category = btn.dataset.tabCat;
+        updateTopNavActive(state.category);
+        renderCatTabs();
+        renderQuickTiles();
+        renderProducts();
+      });
     });
   }
 
@@ -285,146 +426,54 @@
         renderProducts();
       });
     });
-
     $("#sortSelect").addEventListener("change", (e) => {
       state.sort = e.target.value;
       renderProducts();
     });
   }
 
-  function getFilteredProducts() {
+  function renderProducts() {
     let list = DATA.products.slice();
     if (state.category !== "all") {
-      if (GROUP_MAP[state.category]) {
-        list = list.filter((p) => GROUP_MAP[state.category].includes(p.category));
-      } else {
-        list = list.filter((p) => p.category === state.category);
-      }
+      if (GROUP_MAP[state.category]) list = list.filter((p) => GROUP_MAP[state.category].includes(p.category));
+      else list = list.filter((p) => p.category === state.category);
     }
-    if (state.grade !== "all") {
-      list = list.filter((p) => p.grade === state.grade);
-    }
+    if (state.grade !== "all") list = list.filter((p) => p.grade === state.grade);
     if (state.query) {
       const q = state.query.toLowerCase();
-      list = list.filter((p) => {
-        const hay = `${p.sku} ${p.name} ${p.enName} ${p.categoryLabel} ${p.grade} ${p.specShort} ${p.colors.map(c => c.name).join(" ")}`.toLowerCase();
-        return hay.includes(q);
-      });
+      list = list.filter((p) => `${p.sku} ${p.name} ${p.enName} ${p.categoryLabel} ${p.specShort}`.toLowerCase().includes(q));
     }
     if (state.sort === "popular") list.sort((a, b) => b.popularity - a.popularity);
     else if (state.sort === "price-asc") list.sort((a, b) => a.price - b.price);
     else if (state.sort === "price-desc") list.sort((a, b) => b.price - a.price);
-    return list;
-  }
 
-  function renderProducts() {
-    const grid = $("#productGrid");
-    const list = getFilteredProducts();
-
-    // Update heading
     const catObj = DATA.categories.find((c) => c.id === state.category);
-    let heading = GROUP_LABEL[state.category] || (catObj ? `${catObj.name} (${catObj.count}종)` : "2026/27 전제품 공식 라인업");
+    let heading = GROUP_LABEL[state.category] || (catObj ? `${catObj.name} (${catObj.count}종)` : "2026/27 전체상품 (26종)");
     if (state.query) heading = `'${state.query}' 검색 결과`;
     $("#catalogHeading").textContent = heading;
     $("#resultCount").innerHTML = `총 <strong>${list.length}</strong>개 상품`;
 
+    const grid = $("#productGrid");
     if (list.length === 0) {
-      grid.innerHTML = `
-        <div class="empty-state">
-          <p style="font-size:16px;font-weight:800;color:#0b172a;margin:0 0 8px;">조건에 맞는 상품이 없습니다.</p>
-          <p style="font-size:13.5px;color:#64748b;margin:0 0 16px;">필터를 초기화하면 애즈트리 2026/27 전체 26종을 바로 확인할 수 있습니다.</p>
-          <button type="button" class="btn-primary" id="resetFilterBtn">전체 26종 보기</button>
-        </div>
-      `;
-      $("#resetFilterBtn").addEventListener("click", () => {
-        state.category = "all";
-        state.grade = "all";
-        state.query = "";
-        $("#globalSearch").value = "";
-        $("#searchClearBtn").classList.remove("visible");
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:50px 20px;background:#f5f7fa;border-radius:14px;">
+        <p style="font-weight:800;margin:0 0 12px;">조건에 맞는 상품이 없습니다.</p>
+        <button type="button" class="btn-primary" id="resetFiltersBtn">전체 26종 보기</button>
+      </div>`;
+      $("#resetFiltersBtn").addEventListener("click", () => {
+        state.category = "all"; state.grade = "all"; state.query = "";
+        $("#globalSearch").value = ""; $("#searchClearBtn").classList.remove("visible");
         $$(".grade-pill").forEach((b) => b.classList.toggle("active", b.dataset.grade === "all"));
-        renderCatTabs();
-        renderQuickTiles();
-        renderProducts();
+        renderCatTabs(); renderQuickTiles(); renderProducts();
       });
       return;
     }
-
-    grid.innerHTML = list.map((p) => {
-      const cIdx = state.activeColorBySku[p.sku] || 0;
-      const activeColor = p.colors[cIdx] || p.colors[0];
-      const swatchesHtml = p.colors.length > 1
-        ? `<div class="swatch-row">${p.colors.map((c, idx) => `
-            <button type="button" class="swatch-dot ${idx === cIdx ? "active" : ""}"
-              style="background:${c.hex}" title="${c.name}"
-              data-card-swatch="${p.sku}" data-color-idx="${idx}" aria-label="${c.name}"></button>
-          `).join("")}</div>`
-        : `<span style="font-size:11px;color:#94a3b8;font-weight:600;">${p.sizeSummary}</span>`;
-
-      return `
-        <article class="product-card" data-sku-card="${p.sku}">
-          <div class="card-media" data-open-sku="${p.sku}">
-            <img src="${activeColor.img}" alt="${p.name} - ${activeColor.name}" loading="lazy" />
-            <div class="card-badges-top">
-              <span class="grade-tag ${gradeClass(p.grade)}">${p.grade}</span>
-              <span class="sku-tag">${p.sku}</span>
-            </div>
-            ${p.badge ? `<span class="hot-ribbon">${p.badge}</span>` : ""}
-          </div>
-          <div class="card-body">
-            <div class="card-cat-row">
-              <span class="card-cat">${p.categoryLabel}</span>
-              ${swatchesHtml}
-            </div>
-            <h3 class="card-title" data-open-sku="${p.sku}">${p.name}</h3>
-            <p class="card-spec">${p.specShort}</p>
-            <div class="card-active-color">${activeColor.name}</div>
-            <div class="card-footer">
-              <div class="card-price">${Number(p.price).toLocaleString("ko-KR")}<span>원</span></div>
-              <div class="card-btns">
-                <button type="button" class="btn-card" data-open-sku="${p.sku}">상세</button>
-                <button type="button" class="btn-card btn-card-cart" data-quick-cart="${p.sku}">담기</button>
-              </div>
-            </div>
-          </div>
-        </article>
-      `;
-    }).join("");
-
-    // Bind card swatch switching (instant live image swap!)
-    $$("[data-card-swatch]", grid).forEach((dot) => {
-      dot.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const sku = dot.dataset.cardSwatch;
-        const idx = Number(dot.dataset.colorIdx);
-        state.activeColorBySku[sku] = idx;
-        const p = getProduct(sku);
-        const card = $(`[data-sku-card="${sku}"]`, grid);
-        const c = p.colors[idx];
-        const cardImg = $(".card-media img", card);
-        cardImg.src = c.img;
-        cardImg.alt = `${p.name} - ${c.name}`;
-        $(".card-active-color", card).textContent = c.name;
-        $$("[data-card-swatch]", card).forEach((d, i) => d.classList.toggle("active", i === idx));
-      });
-    });
-
-    // Quick add to cart
-    $$("[data-quick-cart]", grid).forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const p = getProduct(btn.dataset.quickCart);
-        const c = p.colors[state.activeColorBySku[p.sku] || 0];
-        const defaultSize = p.sizes[Math.min(2, p.sizes.length - 1)];
-        addToCart(p, c.name, defaultSize, c.img);
-      });
-    });
+    grid.innerHTML = list.map(buildProductCardHtml).join("");
   }
 
-  // ---------- 6. Racket & Rubber Level Curation ----------
+  // ---------- 8. Curation & Static Size Guide Notice ----------
   function renderCuration() {
     $("#curationGrid").innerHTML = DATA.racketCuration.map((item) => `
-      <div class="curation-card">
+      <article class="curation-card" data-go-sku="${item.targetSku}">
         <div class="curation-img">
           <img src="${item.img}" alt="${item.title}" loading="lazy" />
           <span class="curation-badge">${item.badge}</span>
@@ -433,433 +482,422 @@
           <div class="curation-level">${item.level} · ${item.tag}</div>
           <h3 class="curation-title">${item.title}</h3>
           <p class="curation-desc">${item.desc}</p>
-          <div class="curation-spec">${item.spec}</div>
+          <span class="curation-link">상세페이지 바로가기 →</span>
         </div>
+      </article>
+    `).join("");
+  }
+
+  function buildSizeTableHtml(chart) {
+    return `
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead><tr>${chart.headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
+          <tbody>
+            ${chart.rows.map((r) => `<tr>${r.map((c, i) => i === 0 ? `<td><strong>${c}</strong></td>` : `<td>${c}</td>`).join("")}</tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderNoticeSizes() {
+    const keys = ["unisex_top", "unisex_bottom", "women_skort", "shoes"];
+    $("#noticeSizeGrid").innerHTML = keys.map((k) => `
+      <div class="notice-card">
+        <h3>${DATA.sizeCharts[k].title}</h3>
+        ${buildSizeTableHtml(DATA.sizeCharts[k])}
       </div>
     `).join("");
   }
 
-  // ---------- 7. Product Detail Modal ----------
-  function openModal(sku) {
-    const p = getProduct(sku);
+  // ---------- 9. DEDICATED FULL-PAGE PRODUCT DETAIL VIEW (ZERO POPUPS!) ----------
+  function renderDetailPage(p) {
     if (!p) return;
-    state.modalSku = sku;
-    state.modalColorIdx = state.activeColorBySku[sku] || 0;
-    state.modalSizeIdx = Math.min(2, p.sizes.length - 1);
+    const activeColor = p.colors[state.pdpColorIdx] || p.colors[0];
+    const activeSize = p.sizes[state.pdpSizeIdx] || p.sizes[0];
+    const unitPrice = p.price;
+    const totalPrice = unitPrice * state.pdpQty;
+    const shipText = totalPrice >= 50000 ? "무료배송 (5만원 이상 구매 시 무료)" : "3,000원 (5만원 이상 구매 시 무료배송)";
+    const points = Math.round(totalPrice * 0.01);
 
-    const modal = $("#productModal");
-    $("#modalGrade").className = `grade-tag ${gradeClass(p.grade)}`;
-    $("#modalGrade").textContent = p.grade;
-    $("#modalSku").textContent = p.sku;
-    $("#modalCat").textContent = p.categoryLabel;
-    $("#modalTitle").textContent = p.name;
-    $("#modalEn").textContent = p.enName;
-    $("#modalPrice").textContent = fmt(p.price);
-    $("#modalFabric").textContent = p.fabric;
-    $("#modalFeatures").innerHTML = p.features.map((f) => `<li>${f}</li>`).join("");
-
-    // Inline size table reset
-    const inlineSize = $("#modalInlineSizeTable");
-    inlineSize.style.display = "none";
-    const chart = DATA.sizeCharts[p.sizeType];
-    $("#modalSizeGuideBtn").style.display = chart ? "inline-block" : "none";
-    if (chart) {
-      inlineSize.innerHTML = buildSizeTableHtml(chart);
-    }
-
-    renderModalMediaAndOptions(p);
-    modal.classList.add("open");
-    document.body.style.overflow = "hidden";
-  }
-
-  function renderModalMediaAndOptions(p) {
-    const activeColor = p.colors[state.modalColorIdx] || p.colors[0];
-    $("#modalMainImg").src = activeColor.img;
-    $("#modalMainImg").alt = `${p.name} - ${activeColor.name}`;
-    $("#modalColorName").textContent = activeColor.name;
-
-    // Build thumbnails: all colors + extra gallery (front/back, 4-color lineup)
-    const thumbs = [
-      ...p.colors.map((c, i) => ({ img: c.img, label: c.name, colorIdx: i })),
+    const allThumbs = [
+      ...p.colors.map((c, idx) => ({ img: c.img, label: c.name, colorIdx: idx })),
       ...(p.gallery || []).map((g) => ({ img: g.img, label: g.label, colorIdx: null }))
     ];
-    $("#modalThumbs").innerHTML = thumbs.map((t, idx) => `
-      <button type="button" class="modal-thumb ${t.colorIdx === state.modalColorIdx ? "active" : ""}" data-thumb-idx="${idx}" title="${t.label}">
-        <img src="${t.img}" alt="${t.label}" />
-      </button>
-    `).join("");
 
-    $$("[data-thumb-idx]", $("#modalThumbs")).forEach((btn) => {
+    const sizeChart = DATA.sizeCharts[p.sizeType];
+    const relatedItems = (p.related || []).map(getItem).filter(Boolean);
+
+    const detailVisuals = [
+      ...(p.gallery || []),
+      ...p.colors.map((c) => ({ label: `옵션 컬러 — ${c.name}`, img: c.img }))
+    ];
+
+    $("#detailContainer").innerHTML = `
+      <div class="breadcrumb-bar">
+        <div class="breadcrumb-links">
+          <button type="button" id="pdpGoHome">홈</button>
+          <span>›</span>
+          <button type="button" id="pdpGoCat">${p.categoryLabel}</button>
+          <span>›</span>
+          <strong style="color:#0b172a;">${p.name}</strong>
+        </div>
+        <button type="button" class="btn-back-list" id="pdpBackBtn">← 목록으로 돌아가기</button>
+      </div>
+
+      <!-- Smart Store Native 2-Column Purchase Area -->
+      <div class="pdp-top">
+        <div>
+          <div class="pdp-gallery-main">
+            <img id="pdpMainImg" src="${activeColor.img}" alt="${p.name} - ${activeColor.name}" />
+          </div>
+          <div class="pdp-thumbs" id="pdpThumbs">
+            ${allThumbs.map((t, i) => `
+              <button type="button" class="pdp-thumb ${t.colorIdx === state.pdpColorIdx ? "active" : ""}" data-pdp-thumb="${i}" title="${t.label}">
+                <img src="${t.img}" alt="${t.label}" />
+              </button>
+            `).join("")}
+          </div>
+        </div>
+
+        <div>
+          <div class="pdp-info-head">
+            <span class="grade-tag ${gradeClass(p.grade)}">${p.grade}</span>
+            <span class="pdp-sku">모델코드 ${p.sku}</span>
+          </div>
+          <h1 class="pdp-title">${p.name}</h1>
+          <div class="pdp-en">${p.enName}</div>
+
+          <div class="pdp-price-box">
+            ${p.originalPrice ? `<span class="pdp-orig">${fmt(p.originalPrice)}</span>` : ""}
+            <span class="pdp-price">${fmt(unitPrice)}</span>
+            ${p.discountLabel ? `<span class="pdp-disc-badge">${p.discountLabel}</span>` : ""}
+          </div>
+
+          <div class="pdp-meta-list">
+            <div class="pdp-meta-row">
+              <span class="pdp-meta-k">배송안내</span>
+              <span class="pdp-meta-v">${shipText}</span>
+            </div>
+            <div class="pdp-meta-row">
+              <span class="pdp-meta-k">N페이 적립</span>
+              <span class="pdp-meta-v">최대 ${points.toLocaleString("ko-KR")}원 적립 + 알림받기 2,000원 쿠폰</span>
+            </div>
+            <div class="pdp-meta-row">
+              <span class="pdp-meta-k">소재 · 스펙</span>
+              <span class="pdp-meta-v">${p.specShort}</span>
+            </div>
+            <div class="pdp-meta-row">
+              <span class="pdp-meta-k">단체복 혜택</span>
+              <span class="pdp-meta-v" style="color:#0284c7;">8벌 이상 등판 2단 마킹 무상 · 신입회원 1벌 상시 리오더</span>
+            </div>
+          </div>
+
+          <!-- Smart Store Native Option Dropdowns (Changing Color switches Main Photo via Smart Store Option Image!) -->
+          <div class="pdp-options">
+            <div class="pdp-select-group">
+              <label for="pdpColorSelect">컬러 / 구성 선택 (선택 시 대표 사진 자동 전환)</label>
+              <select id="pdpColorSelect" class="pdp-select">
+                ${p.colors.map((c, idx) => `<option value="${idx}" ${idx === state.pdpColorIdx ? "selected" : ""}>${c.name}</option>`).join("")}
+              </select>
+            </div>
+            <div class="pdp-select-group">
+              <label for="pdpSizeSelect">사이즈 / 규격 선택</label>
+              <select id="pdpSizeSelect" class="pdp-select">
+                ${p.sizes.map((s, idx) => `<option value="${idx}" ${idx === state.pdpSizeIdx ? "selected" : ""}>${s}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+
+          <div class="pdp-selected-box">
+            <div class="pdp-sel-top">
+              <span id="pdpSelLabel">${activeColor.name} / ${activeSize}</span>
+              <span style="font-size:12px;color:#64748b;">${p.sku}</span>
+            </div>
+            <div class="pdp-sel-bottom">
+              <div class="qty-mini">
+                <button type="button" id="pdpQtyDec">−</button>
+                <span id="pdpQtyVal">${state.pdpQty}</span>
+                <button type="button" id="pdpQtyInc">+</button>
+              </div>
+              <strong id="pdpLineTotal" style="font-size:16px;color:#0b172a;">${fmt(totalPrice)}</strong>
+            </div>
+          </div>
+
+          <div class="pdp-total-row">
+            <span style="font-size:14px;font-weight:800;color:#475569;">총 상품금액 (수량 <span id="pdpTotalQty">${state.pdpQty}</span>개)</span>
+            <span class="pdp-total-val" id="pdpGrandTotal">${fmt(totalPrice)}</span>
+          </div>
+
+          <div class="pdp-cta-grid">
+            <button type="button" class="btn-naver full" id="pdpBuyNowBtn">네이버페이 구매하기</button>
+            <button type="button" class="btn-outline" id="pdpAddCartBtn">장바구니 담기</button>
+            <button type="button" class="btn-outline" id="pdpTalkBtn">네이버 톡톡 단체문의</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SmartEditor ONE 860px Vertical Detail Page Flow -->
+      <div class="pdp-detail-body">
+        <div class="pdp-anchor-bar">
+          <button type="button" class="pdp-anchor-btn active" data-pdp-scroll="seDetailInfo">상세정보</button>
+          <button type="button" class="pdp-anchor-btn" data-pdp-scroll="seSizeInfo">사이즈·소재</button>
+          <button type="button" class="pdp-anchor-btn" data-pdp-scroll="seClubInfo">단체복·배송안내</button>
+        </div>
+
+        <div id="seDetailInfo" class="se-brand-header">
+          <div class="sub">ASTREE 2026 / 27 OFFICIAL SMART STORE</div>
+          <h3>${p.name}</h3>
+          <p>애즈트리 본사 직영 정품 · 화이트·베이지 0% 브라이트 코트 시스템 · 5만원 이상 무료배송</p>
+        </div>
+
+        <div class="se-block">
+          <h4 class="se-block-title">핵심 특장점</h4>
+          <ul class="se-feature-list">
+            ${p.features.map((f, idx) => `<li class="se-feature-item"><span style="color:#0091ca;margin-right:6px;">0${idx + 1}.</span>${f}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="se-block">
+          <h4 class="se-block-title">제품 스튜디오 상세 컷</h4>
+          <div class="se-visual-stack">
+            ${detailVisuals.map((v) => `
+              <figure class="se-visual-card" style="margin:0;">
+                <img src="${v.img}" alt="${p.name} - ${v.label}" loading="lazy" />
+                <figcaption class="se-visual-cap">${v.label}</figcaption>
+              </figure>
+            `).join("")}
+          </div>
+        </div>
+
+        <div id="seSizeInfo" class="se-block">
+          <h4 class="se-block-title">소재 및 상품 기본정보</h4>
+          <div class="table-wrap" style="margin-bottom:20px;">
+            <table class="spec-table">
+              <tbody>
+                <tr><th style="width:160px;">품명 / 모델코드</th><td>${p.name} (${p.sku})</td></tr>
+                <tr><th>라인 등급</th><td>${p.grade}</td></tr>
+                <tr><th>소재 / 규격</th><td>${p.fabric}</td></tr>
+                <tr><th>전개 사이즈</th><td>${p.sizes.join(" / ")}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          ${sizeChart ? `<h4 class="se-block-title">${sizeChart.title}</h4>${buildSizeTableHtml(sizeChart)}` : ""}
+        </div>
+
+        <div id="seClubInfo" class="se-block">
+          <div class="se-club-box">
+            <h4>AST-TEAM STUDIO · 클럽 단체복 공식 안내</h4>
+            <p>이 상품으로 클럽·동호회 단체 주문을 원하시면 네이버 톡톡으로 인원수와 클럽명만 알려주세요. 24시간 내 무료 시안을 보내드립니다.</p>
+            <div class="se-club-grid">
+              <div class="se-club-item"><strong>8벌↑ 무료마킹</strong>등판 2단 마킹(지역명+클럽명) 0원 지원</div>
+              <div class="se-club-item"><strong>신입 1벌 리오더</strong>클럽 시안 영구 보관 · 추후 1벌 추가도 동일 할인가</div>
+              <div class="se-club-item"><strong>4~5영업일 출고</strong>시안 확정 후 신속 제작 · 남녀 교차사이즈 지원</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      ${relatedItems.length ? `
+        <div class="pdp-related">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">함께 매치하면 좋은 애즈트리 추천 상품</h2>
+              <p class="section-sub">클릭하면 해당 상품의 상세페이지로 바로 이동합니다</p>
+            </div>
+          </div>
+          <div class="product-grid">
+            ${relatedItems.map(buildProductCardHtml).join("")}
+          </div>
+        </div>
+      ` : ""}
+    `;
+
+    // Bind detail page controls
+    $("#pdpGoHome").addEventListener("click", () => navigateToHome({ top: true }));
+    $("#pdpBackBtn").addEventListener("click", () => {
+      if (history.length > 1) history.back();
+      else navigateToHome({ top: true });
+    });
+    $("#pdpGoCat").addEventListener("click", () => {
+      const targetCat = DATA.categories.some((c) => c.id === p.category) ? p.category : "all";
+      navigateToHome({ category: targetCat, scrollId: "catalogSection" });
+    });
+
+    function refreshPdpOptionDisplay() {
+      const c = p.colors[state.pdpColorIdx] || p.colors[0];
+      const s = p.sizes[state.pdpSizeIdx] || p.sizes[0];
+      const lineTotal = p.price * state.pdpQty;
+      const img = $("#pdpMainImg");
+      img.src = c.img;
+      img.alt = `${p.name} - ${c.name}`;
+      $("#pdpSelLabel").textContent = `${c.name} / ${s}`;
+      $("#pdpQtyVal").textContent = state.pdpQty;
+      $("#pdpTotalQty").textContent = state.pdpQty;
+      $("#pdpLineTotal").textContent = fmt(lineTotal);
+      $("#pdpGrandTotal").textContent = fmt(lineTotal);
+      $$(".pdp-thumb", $("#pdpThumbs")).forEach((btn, i) => {
+        btn.classList.toggle("active", allThumbs[i].colorIdx === state.pdpColorIdx);
+      });
+    }
+
+    $("#pdpColorSelect").addEventListener("change", (e) => {
+      state.pdpColorIdx = Number(e.target.value);
+      refreshPdpOptionDisplay();
+    });
+    $("#pdpSizeSelect").addEventListener("change", (e) => {
+      state.pdpSizeIdx = Number(e.target.value);
+      refreshPdpOptionDisplay();
+    });
+    $("#pdpQtyInc").addEventListener("click", () => { state.pdpQty += 1; refreshPdpOptionDisplay(); });
+    $("#pdpQtyDec").addEventListener("click", () => { state.pdpQty = Math.max(1, state.pdpQty - 1); refreshPdpOptionDisplay(); });
+
+    $$("[data-pdp-thumb]", $("#pdpThumbs")).forEach((btn) => {
       btn.addEventListener("click", () => {
-        const t = thumbs[Number(btn.dataset.thumbIdx)];
-        $("#modalMainImg").src = t.img;
+        const idx = Number(btn.dataset.pdpThumb);
+        const t = allThumbs[idx];
+        $("#pdpMainImg").src = t.img;
         if (t.colorIdx !== null) {
-          state.modalColorIdx = t.colorIdx;
-          $("#modalColorName").textContent = p.colors[t.colorIdx].name;
-          $$(".swatch-dot", $("#modalSwatches")).forEach((d, i) => d.classList.toggle("active", i === t.colorIdx));
+          state.pdpColorIdx = t.colorIdx;
+          $("#pdpColorSelect").value = String(t.colorIdx);
+          refreshPdpOptionDisplay();
+        } else {
+          $$(".pdp-thumb", $("#pdpThumbs")).forEach((b) => b.classList.toggle("active", b === btn));
         }
-        $$(".modal-thumb", $("#modalThumbs")).forEach((b) => b.classList.toggle("active", b === btn));
       });
     });
 
-    // Swatches
-    $("#modalSwatches").innerHTML = p.colors.map((c, idx) => `
-      <button type="button" class="swatch-dot ${idx === state.modalColorIdx ? "active" : ""}"
-        style="width:24px;height:24px;background:${c.hex}" title="${c.name}" data-m-swatch="${idx}"></button>
-    `).join("");
-    $$("[data-m-swatch]", $("#modalSwatches")).forEach((btn) => {
+    $$("[data-pdp-scroll]", $("#detailContainer")).forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.modalColorIdx = Number(btn.dataset.mSwatch);
-        renderModalMediaAndOptions(p);
+        $$("[data-pdp-scroll]", $("#detailContainer")).forEach((b) => b.classList.toggle("active", b === btn));
+        scrollToId(btn.dataset.pdpScroll);
       });
     });
 
-    // Sizes
-    $("#modalSizes").innerHTML = p.sizes.map((s, idx) => `
-      <button type="button" class="size-btn ${idx === state.modalSizeIdx ? "active" : ""}" data-m-size="${idx}">${s}</button>
-    `).join("");
-    $$("[data-m-size]", $("#modalSizes")).forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.modalSizeIdx = Number(btn.dataset.mSize);
-        $$("[data-m-size]", $("#modalSizes")).forEach((b, i) => b.classList.toggle("active", i === state.modalSizeIdx));
-      });
+    $("#pdpAddCartBtn").addEventListener("click", () => {
+      const c = p.colors[state.pdpColorIdx] || p.colors[0];
+      const s = p.sizes[state.pdpSizeIdx] || p.sizes[0];
+      addToCart(p, c.name, s, c.img, state.pdpQty);
+    });
+    $("#pdpBuyNowBtn").addEventListener("click", () => {
+      showToast("실제 스마트스토어 오픈 시 네이버페이 주문서로 바로 연결됩니다.");
+    });
+    $("#pdpTalkBtn").addEventListener("click", () => {
+      showToast("실제 스마트스토어 오픈 시 네이버 톡톡 단체복 상담창이 열립니다.");
     });
   }
 
-  function closeModal() {
-    $("#productModal").classList.remove("open");
-    document.body.style.overflow = "";
-  }
-
-  function initModalEvents() {
-    $("#modalCloseBtn").addEventListener("click", closeModal);
-    $("#productModal").addEventListener("click", (e) => {
-      if (e.target === $("#productModal")) closeModal();
-    });
-    $("#modalSizeGuideBtn").addEventListener("click", () => {
-      const box = $("#modalInlineSizeTable");
-      box.style.display = box.style.display === "none" ? "block" : "none";
-    });
-    $("#modalAddCartBtn").addEventListener("click", () => {
-      const p = getProduct(state.modalSku);
-      if (!p) return;
-      const c = p.colors[state.modalColorIdx] || p.colors[0];
-      const sz = p.sizes[state.modalSizeIdx] || p.sizes[0];
-      addToCart(p, c.name, sz, c.img);
-      closeModal();
-    });
-    $("#modalClubBtn").addEventListener("click", () => {
-      const p = getProduct(state.modalSku);
-      if (p) {
-        if (p.category === "top") {
-          $("#qTopSelect").value = p.sku;
-        } else if (p.category === "shorts" || p.category === "skort") {
-          $("#qBottomSelect").value = p.sku;
-        } else if (p.category === "hardcase" || p.category === "softcase" || p.category === "crossbag") {
-          $("#qCaseSelect").value = p.sku;
-        }
-        recalcClubQuote();
-      }
-      closeModal();
-      scrollToId("clubSection");
-      showToast("선택한 상품이 단체복 견적 계산기에 반영되었습니다.");
-    });
-  }
-
-  // ---------- 8. Cart Drawer ----------
-  function addToCart(product, colorName, size, img) {
+  // ---------- 10. Simple Cart Drawer ----------
+  function addToCart(product, colorName, size, img, qty = 1) {
     const key = `${product.sku}__${colorName}__${size}`;
     const existing = state.cart.find((i) => i.key === key);
-    if (existing) existing.qty += 1;
-    else state.cart.push({ key, sku: product.sku, name: product.name, price: product.price, colorName, size, img, qty: 1 });
+    if (existing) existing.qty += qty;
+    else state.cart.push({ key, sku: product.sku, name: product.name, price: product.price, colorName, size, img, qty });
     renderCart();
-    showToast(`장바구니에 담았습니다: ${product.name}`);
+    showToast(`장바구니에 담았습니다 (${qty}개)`);
   }
 
-  function openCart() {
-    renderCart();
-    $("#cartBackdrop").classList.add("open");
-  }
-  function closeCart() {
-    $("#cartBackdrop").classList.remove("open");
-  }
+  function openCart() { renderCart(); $("#cartBackdrop").classList.add("open"); }
+  function closeCart() { $("#cartBackdrop").classList.remove("open"); }
 
   function renderCart() {
     const count = state.cart.reduce((s, i) => s + i.qty, 0);
     const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
-    const freeThreshold = 50000;
-    const shipping = subtotal === 0 || subtotal >= freeThreshold ? 0 : 3000;
-    const total = subtotal + shipping;
+    const shipping = subtotal === 0 || subtotal >= 50000 ? 0 : 3000;
 
     $("#cartBadge").textContent = count;
     $("#drawerCount").textContent = count;
     $("#cartSubtotal").textContent = fmt(subtotal);
     $("#cartShipping").textContent = shipping === 0 ? "무료" : fmt(shipping);
-    $("#cartTotal").textContent = fmt(total);
+    $("#cartTotal").textContent = fmt(subtotal + shipping);
 
-    const pct = Math.min(100, Math.round((subtotal / freeThreshold) * 100));
-    const remain = Math.max(0, freeThreshold - subtotal);
-    $("#shipBar").innerHTML = remain === 0 && subtotal > 0
-      ? `<strong>무료배송 혜택 적용!</strong> (5만원 이상 무료배송 달성)<div class="ship-progress"><div class="ship-progress-fill" style="width:100%"></div></div>`
-      : `<strong>${fmt(remain)}</strong> 더 담으시면 무료배송 혜택이 적용됩니다.<div class="ship-progress"><div class="ship-progress-fill" style="width:${pct}%"></div></div>`;
-
-    const listEl = $("#cartItems");
+    const el = $("#cartItems");
     if (state.cart.length === 0) {
-      listEl.innerHTML = `<div style="text-align:center;padding:48px 16px;color:#64748b;font-size:13.5px;">장바구니가 비어 있습니다.<br/>마음에 드는 26/27 신제품을 담아보세요.</div>`;
+      el.innerHTML = `<div style="text-align:center;padding:48px 16px;color:#64748b;font-size:13.5px;">장바구니가 비어 있습니다.</div>`;
       return;
     }
-
-    listEl.innerHTML = state.cart.map((item) => `
+    el.innerHTML = state.cart.map((item) => `
       <div class="cart-item">
         <img src="${item.img}" alt="${item.name}" />
         <div class="cart-item-info">
           <div class="cart-item-name">${item.name}</div>
           <div class="cart-item-opt">${item.colorName} / ${item.size}</div>
-          <div class="cart-item-bottom">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
             <div class="qty-mini">
               <button type="button" data-cart-dec="${item.key}">−</button>
               <span>${item.qty}</span>
               <button type="button" data-cart-inc="${item.key}">+</button>
             </div>
-            <strong style="font-size:14px;color:#0b172a;">${fmt(item.price * item.qty)}</strong>
+            <strong style="font-size:13.5px;">${fmt(item.price * item.qty)}</strong>
           </div>
         </div>
       </div>
     `).join("");
 
-    $$("[data-cart-inc]", listEl).forEach((b) => {
-      b.addEventListener("click", () => {
-        const it = state.cart.find((i) => i.key === b.dataset.cartInc);
-        if (it) { it.qty += 1; renderCart(); }
-      });
-    });
-    $$("[data-cart-dec]", listEl).forEach((b) => {
-      b.addEventListener("click", () => {
-        const idx = state.cart.findIndex((i) => i.key === b.dataset.cartDec);
-        if (idx !== -1) {
-          state.cart[idx].qty -= 1;
-          if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
-          renderCart();
-        }
-      });
-    });
+    $$("[data-cart-inc]", el).forEach((b) => b.addEventListener("click", () => {
+      const it = state.cart.find((i) => i.key === b.dataset.cartInc);
+      if (it) { it.qty += 1; renderCart(); }
+    }));
+    $$("[data-cart-dec]", el).forEach((b) => b.addEventListener("click", () => {
+      const idx = state.cart.findIndex((i) => i.key === b.dataset.cartDec);
+      if (idx !== -1) {
+        state.cart[idx].qty -= 1;
+        if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+        renderCart();
+      }
+    }));
   }
 
   function initCartEvents() {
     $("#cartOpenBtn").addEventListener("click", openCart);
     $("#cartCloseBtn").addEventListener("click", closeCart);
-    $("#cartBackdrop").addEventListener("click", (e) => {
-      if (e.target === $("#cartBackdrop")) closeCart();
-    });
+    $("#cartBackdrop").addEventListener("click", (e) => { if (e.target === $("#cartBackdrop")) closeCart(); });
     $("#checkoutDemoBtn").addEventListener("click", () => {
-      if (state.cart.length === 0) {
-        showToast("먼저 상품을 장바구니에 담아주세요.");
-        return;
-      }
-      showToast("가상 시안 주문 체험 완료! 실제 오픈 시 네이버페이로 연결됩니다.");
+      if (state.cart.length === 0) { showToast("장바구니에 상품을 먼저 담아주세요."); return; }
+      showToast("실제 스마트스토어 오픈 시 네이버페이 결제창으로 연결됩니다.");
     });
   }
 
-  // ---------- 9. AST-TEAM STUDIO Club Bulk Quote Calculator ----------
-  function initClubCalculator() {
-    const tops = DATA.products.filter((p) => p.category === "top");
-    const bottoms = DATA.products.filter((p) => p.category === "shorts" || p.category === "skort");
-    const cases = DATA.products.filter((p) => ["hardcase", "softcase", "crossbag"].includes(p.category));
-
-    $("#qTopSelect").innerHTML = tops.map((p) => `<option value="${p.sku}">[${p.sku}] ${p.name} (${fmt(p.price)})</option>`).join("");
-    $("#qTopSelect").value = "AST-TOP-04";
-    $("#qBottomSelect").innerHTML = bottoms.map((p) => `<option value="${p.sku}">[${p.sku}] ${p.name} (${fmt(p.price)})</option>`).join("");
-    $("#qCaseSelect").innerHTML = cases.map((p) => `<option value="${p.sku}">[${p.sku}] ${p.name} (${fmt(p.price)})</option>`).join("");
-
-    $$(".pkg-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        state.clubPkg = card.dataset.pkg;
-        $$(".pkg-card").forEach((c) => c.classList.toggle("active", c === card));
-        if (state.clubPkg === "prize" && Number($("#qQtyRange").value) < 30) {
-          $("#qQtyRange").value = 30;
-        }
-        recalcClubQuote();
-      });
-    });
-
-    ["qTopSelect", "qBottomSelect", "qCaseSelect", "qQtyRange"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", recalcClubQuote);
-    });
-
-    $("#copyQuoteBtn").addEventListener("click", () => {
-      const txt = recalcClubQuote();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => showToast("단체 견적 요약이 클립보드에 복사되었습니다!"));
-      } else {
-        showToast("견적 계산 완료! 카톡/네이버톡톡에 바로 붙여넣어 문의하세요.");
-      }
-    });
-
-    recalcClubQuote();
-  }
-
-  function recalcClubQuote() {
-    const qty = Number($("#qQtyRange").value);
-    const top = getProduct($("#qTopSelect").value);
-    const bot = getProduct($("#qBottomSelect").value);
-    const cs = getProduct($("#qCaseSelect").value);
-
-    const isPrize = state.clubPkg === "prize";
-    $("#qTopWrap").style.display = isPrize ? "none" : "flex";
-    $("#qBottomWrap").style.display = (state.clubPkg === "starter" || state.clubPkg === "pro3") ? "flex" : "none";
-    $("#qCaseWrap").style.display = (state.clubPkg === "pro3" || isPrize) ? "flex" : "none";
-    $("#qQtyDisplay").textContent = isPrize ? `${qty}개` : `${qty}명`;
-
-    let unitList = 0;
-    let discountRate = 0;
-    let pkgLabel = "";
-    let bonusNote = "";
-
-    if (state.clubPkg === "starter") {
-      unitList = top.price + bot.price;
-      discountRate = qty >= 8 ? 0.15 : 0.08;
-      pkgLabel = `CLUB 스타터 2종 세트 (${top.sku} + ${bot.sku})`;
-      bonusNote = qty >= 8 ? "8벌↑ 달성: 등판 2단 마킹 무상 (인당 8,000원 상당 무료)" : "8벌 이상 선택 시 15% 할인 + 등판 2단 마킹 무상!";
-    } else if (state.clubPkg === "pro3") {
-      unitList = top.price + bot.price + cs.price;
-      discountRate = qty >= 8 ? 0.18 : 0.10;
-      pkgLabel = `PRO TOUR 3종 세트 (${top.sku} + ${bot.sku} + ${cs.sku})`;
-      bonusNote = qty >= 8 ? "8세트↑ 달성: 등판 2단 무료마킹 + 하드케이스 UV 이니셜 각인 포함" : "8세트 이상 시 18% 할인 + 무료마킹 + UV 각인";
-    } else if (state.clubPkg === "single") {
-      unitList = top.price;
-      discountRate = qty >= 8 ? 0.10 : 0;
-      pkgLabel = `상의 단독 단체복 (${top.sku})`;
-      bonusNote = qty >= 8 ? "8벌↑ 달성: 10% 단체할인 + 등판 2단 마킹 무상 + 신입 1벌 상시 리오더" : "8벌 이상부터 단체할인 및 무료마킹이 적용됩니다.";
-    } else {
-      unitList = cs.price;
-      discountRate = qty >= 100 ? 0.35 : qty >= 50 ? 0.30 : qty >= 30 ? 0.25 : 0.10;
-      pkgLabel = `대회 시상품 패키지 (${cs.sku})`;
-      bonusNote = qty >= 30 ? `시상품 대량 특가 ${Math.round(discountRate * 100)}% 적용 (30개 25% / 50개 30% / 100개 35%)` : "30개 이상 주문 시 25~35% 협회장기·오픈대회 특가 적용!";
-    }
-
-    const gross = unitList * qty;
-    const discountAmt = Math.round(gross * discountRate);
-    const net = gross - discountAmt;
-    const perUnit = Math.round(net / qty);
-
-    $("#quoteSummary").innerHTML = `
-      <div class="q-line"><span>선택 구성</span><strong>${pkgLabel}</strong></div>
-      <div class="q-line"><span>정상 소비자가 합계 (${qty}${isPrize ? "개" : "명"})</span><span>${fmt(gross)}</span></div>
-      <div class="q-line good"><span>AST-TEAM 단체 할인 (${Math.round(discountRate * 100)}%)</span><span>− ${fmt(discountAmt)}</span></div>
-      <div class="q-line good"><span>추가 혜택</span><span style="text-align:right;max-width:65%;">${bonusNote}</span></div>
-      <div class="q-total">
-        <span class="q-total-lbl">최종 예상 견적</span>
-        <div>
-          <div class="q-total-val">${fmt(net)}</div>
-          <div class="q-per-person">${isPrize ? "개당" : "1인당"} 약 ${fmt(perUnit)}</div>
-        </div>
-      </div>
-    `;
-
-    return `[애즈트리 AST-TEAM STUDIO 단체 견적 문의]\n• 구성: ${pkgLabel}\n• 수량: ${qty}${isPrize ? "개" : "명"}\n• 정상가 합계: ${fmt(gross)}\n• 예상 할인(${Math.round(discountRate * 100)}%): -${fmt(discountAmt)}\n• 최종 예상액: ${fmt(net)} (${isPrize ? "개당" : "1인당"} ${fmt(perUnit)})\n• 혜택: ${bonusNote}`;
-  }
-
-  // ---------- 10. 26-SKU Spec Matrix & Official p.16 Size Chart ----------
-  function buildSizeTableHtml(chart) {
-    return `
-      <table class="spec-table">
-        <thead>
-          <tr>${chart.headers.map((h) => `<th>${h}</th>`).join("")}</tr>
-        </thead>
-        <tbody>
-          ${chart.rows.map((row) => `<tr>${row.map((cell, i) => i === 0 ? `<td><strong>${cell}</strong></td>` : `<td>${cell}</td>`).join("")}</tr>`).join("")}
-        </tbody>
-      </table>
-    `;
-  }
-
-  function renderSpecSection() {
-    const container = $("#specTableContainer");
-    if (state.specTab === "all26") {
-      container.innerHTML = `
-        <table class="spec-table">
-          <thead>
-            <tr>
-              <th>SKU 코드</th>
-              <th>카테고리</th>
-              <th>등급</th>
-              <th>제품명</th>
-              <th>컬러 수</th>
-              <th>사이즈 / 규격</th>
-              <th>핵심 스펙</th>
-              <th style="text-align:right;">소비자가</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${DATA.products.map((p) => `
-              <tr>
-                <td><button type="button" class="spec-sku-btn" data-open-sku="${p.sku}">${p.sku}</button></td>
-                <td>${p.categoryLabel}</td>
-                <td><span class="grade-tag ${gradeClass(p.grade)}">${p.grade}</span></td>
-                <td><strong>${p.name}</strong></td>
-                <td>${p.colors.length}색</td>
-                <td>${p.sizeSummary}</td>
-                <td style="color:#475569;">${p.specShort}</td>
-                <td style="text-align:right;font-weight:800;white-space:nowrap;">${fmt(p.price)}</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      `;
-    } else {
-      const chart = DATA.sizeCharts[state.specTab];
-      container.innerHTML = `<div style="padding:14px 18px;font-weight:800;color:#0b172a;border-bottom:1px solid #e2e8f0;">${chart.title}</div>` + buildSizeTableHtml(chart);
-    }
-  }
-
-  function initSpecTabs() {
-    $$("[data-spec-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.specTab = btn.dataset.specTab;
-        $$("[data-spec-tab]").forEach((b) => b.classList.toggle("active", b === btn));
-        renderSpecSection();
-      });
-    });
-  }
-
-  // ---------- 11. Mobile Drawer ----------
+  // ---------- 11. Mobile Drawer (NO Prices!) ----------
   function initMobileMenu() {
-    const body = $("#mobileMenuBody");
-    body.innerHTML = `
-      <button class="mega-link" data-nav-filter="all"><strong>전체상품 보기</strong><span class="sub-price">26종</span></button>
-      <button class="mega-link" data-nav-filter="top">탁구 상의 (노카라 스포츠-V)<span class="sub-price">5종</span></button>
-      <button class="mega-link" data-nav-filter="shorts">반바지 (블랙×형광)<span class="sub-price">2종</span></button>
-      <button class="mega-link" data-nav-filter="skort">탁구 치마 (이너쇼츠 내장)<span class="sub-price">2종</span></button>
-      <button class="mega-link" data-nav-filter="outerwear_group">트레이닝복 · 자켓 · 후리스<span class="sub-price">3종</span></button>
-      <button class="mega-link" data-nav-filter="shoes">탁구화 (다이얼 · 레이스)<span class="sub-price">2종</span></button>
-      <button class="mega-link" data-nav-filter="bags_group">백팩 · 크로스백<span class="sub-price">4종</span></button>
-      <button class="mega-link" data-nav-filter="cases_group">4각 하드케이스 · 천케이스<span class="sub-price">8종</span></button>
+    $("#mobileMenuBody").innerHTML = `
+      <button type="button" class="dd-link cat-all" data-nav-filter="all">전체상품 보기</button>
+      <button type="button" class="dd-link" data-nav-filter="top">탁구 상의</button>
+      <button type="button" class="dd-link" data-nav-filter="shorts">반바지</button>
+      <button type="button" class="dd-link" data-nav-filter="skort">탁구 치마 (이너내장)</button>
+      <button type="button" class="dd-link" data-nav-filter="outerwear_group">트레이닝복 · 자켓 · 후리스</button>
+      <button type="button" class="dd-link" data-nav-filter="shoes">탁구화</button>
+      <button type="button" class="dd-link" data-nav-filter="bags_group">백팩 · 크로스백</button>
+      <button type="button" class="dd-link" data-nav-filter="cases_group">4각 하드케이스 · 천케이스</button>
       <hr style="border:none;border-top:1px solid #e2e8f0;margin:8px 0;" />
-      <button class="mega-link" data-scroll="curationSection"><strong>라켓 · 러버 큐레이션</strong><span class="sub-price">마루</span></button>
-      <button class="mega-link" data-scroll="clubSection"><strong>클럽 단체복 (8벌↑ 무료마킹)</strong><span class="sub-price">견적기</span></button>
-      <button class="mega-link" data-scroll="specSection"><strong>26/27 전제품 스펙표 & 사이즈</strong><span class="sub-price">p.16</span></button>
+      <button type="button" class="dd-link cat-all" data-go-sku="AST-BLD-MARU">애즈트리 마루 Sensitive 라켓</button>
+      <button type="button" class="dd-link cat-all" data-scroll="clubSection">클럽 단체복 전용관 (8벌↑)</button>
+      <button type="button" class="dd-link" data-scroll="noticeSection">공식 사이즈 가이드</button>
     `;
     $("#mobileMenuOpen").addEventListener("click", () => $("#mobileDrawer").classList.add("open"));
     $("#mobileMenuClose").addEventListener("click", () => $("#mobileDrawer").classList.remove("open"));
-    $("#mobileDrawer").addEventListener("click", (e) => {
-      if (e.target === $("#mobileDrawer")) $("#mobileDrawer").classList.remove("open");
-    });
+    $("#mobileDrawer").addEventListener("click", (e) => { if (e.target === $("#mobileDrawer")) $("#mobileDrawer").classList.remove("open"); });
   }
 
   // ---------- Boot ----------
-  initMegaMenu();
+  initDropdowns();
   initGlobalDelegates();
   initSearch();
+  renderHeroSlide(0);
+  setInterval(() => { if (state.view === "home") renderHeroSlide(state.heroIdx + 1); }, 6500);
   renderQuickTiles();
+  renderBest4();
   renderCatTabs();
   initFilters();
   renderProducts();
+  renderClubPackages();
   renderCuration();
-  initModalEvents();
+  renderNoticeSizes();
   initCartEvents();
   renderCart();
-  initClubCalculator();
-  initSpecTabs();
-  renderSpecSection();
   initMobileMenu();
+
+  window.addEventListener("hashchange", syncFromHash);
+  syncFromHash();
 })();
