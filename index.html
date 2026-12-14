@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>astree 애즈트리 공식 브랜드 스토어 | 2026/27 마스터 컬렉션 리뉴얼 시안</title>
+  <meta name="description" content="애즈트리(ASTREE) 2026/27 전제품 26종 공식 스포츠몰형 리뉴얼 가상 시안 — 직관적인 메가 드롭다운 메뉴, 퀵 카테고리, 클럽 단체복 실시간 견적." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span class="preview-pill">직원 검토용 가상 시안 v2</span>
+        <span>네이버 스마트스토어 (smartstore.naver.com/astree) · 공식 스포츠몰형 개편안</span>
+      </div>
+      <div class="utility-right">
+        <span><strong>8벌↑</strong> 클럽 단체복 등판 2단 마킹 무상</span>
+        <span class="utility-divider"></span>
+        <span><strong>5만원↑</strong> 무료배송</span>
+        <span class="utility-divider"></span>
+        <span>2026/27 마스터 카달록 <strong>26종 전제품</strong> 반영</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header + Familiar Mega Dropdown Nav -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-main">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="mobile-menu-btn" id="mobileMenuOpen" aria-label="전체 메뉴 열기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="#top" class="brand-logo" id="brandHomeBtn" aria-label="애즈트리 홈">
+          <!-- Official ASTREE 5-Bar Pulse Symbol (57:80:100:80:57) + Wordmark -->
+          <svg viewBox="0 0 184 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="astree logo">
+            <rect x="2" y="11" width="5.2" height="18.2" rx="2.6" fill="#00AEEF"/>
+            <rect x="10.2" y="7.2" width="5.2" height="25.6" rx="2.6" fill="#0095D6"/>
+            <rect x="18.4" y="4" width="5.2" height="32" rx="2.6" fill="#0B172A"/>
+            <rect x="26.6" y="7.2" width="5.2" height="25.6" rx="2.6" fill="#0095D6"/>
+            <rect x="34.8" y="11" width="5.2" height="18.2" rx="2.6" fill="#00AEEF"/>
+            <text x="50" y="29" fill="#0B172A" font-family="Pretendard Variable, Pretendard, Inter, sans-serif" font-size="27" font-weight="900" letter-spacing="-0.8">astree</text>
+          </svg>
+          <span class="brand-subtag">OFFICIAL STORE</span>
+        </a>
+      </div>
+
+      <!-- Wide Familiar Store Search Bar -->
+      <div class="search-wrap">
+        <div class="search-box">
+          <input type="text" id="globalSearch" placeholder="상품명, 모델코드(AST-TOP-01), 탁구화, 하드케이스 검색..." autocomplete="off" />
+          <button type="button" class="search-clear" id="searchClearBtn" aria-label="검색어 지우기">&times;</button>
+          <button type="button" class="search-btn" id="searchSubmitBtn" aria-label="검색">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+          </button>
+        </div>
+        <div class="search-suggest" id="searchSuggest"></div>
+      </div>
+
+      <!-- Right Utility Actions -->
+      <div class="header-actions">
+        <button type="button" class="btn-header btn-header-accent" data-scroll="clubSection">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="lbl-hide">단체복 견적</span>
+        </button>
+        <button type="button" class="btn-header" id="cartOpenBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="lbl-hide">장바구니</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Top Category Navigation with Mega Dropdown Panels -->
+    <nav class="nav-bar" aria-label="주요 카테고리 메뉴">
+      <div class="container">
+        <ul class="nav-list" id="mainNavList">
+          <li class="nav-item">
+            <button type="button" class="nav-trigger active" data-nav-filter="all">전체상품 (26)</button>
+          </li>
+
+          <!-- MEGA 1: 탁구의류 -->
+          <li class="nav-item has-mega" data-mega="apparel">
+            <button type="button" class="nav-trigger" data-nav-filter="apparel_group">
+              탁구의류
+              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="mega-panel">
+              <div class="container mega-grid">
+                <div>
+                  <h4 class="mega-col-title">탁구 상의 · 경기복 (5종 · 20컬러)</h4>
+                  <ul class="mega-links">
+                    <li><button class="mega-link" data-nav-filter="top"><strong>상의 전체 보기</strong><span class="sub-price">5종</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-TOP-01">시그니처 5-BAR 프로 저지<span class="sub-price">79,000원</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-TOP-02">소닉 프리즘 크로스오버-V<span class="sub-price">74,000원</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-TOP-03">오로라 웨이브 키홀 V-노치<span class="sub-price">69,000원</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-TOP-04">클럽 시그니처 아치-V 팀복<span class="sub-price">62,000원</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-TOP-05">크리스탈 지오 레이어드-V<span class="sub-price">59,000원</span></button></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="mega-col-title">하의 · 이너내장 치마 (4종)</h4>
+                  <ul class="mega-links">
+                    <li><button class="mega-link" data-nav-filter="shorts"><strong>반바지 전체 보기</strong><span class="sub-price">2종 6색</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-SHT-01">네온 스플릿 프로 쇼츠 (5.5")<span class="sub-price">56,000원</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-SHT-02">네온 엣지 클럽 쇼츠 (6.5")<span class="sub-price">48,000원</span></button></li>
+                    <li><button class="mega-link" data-nav-filter="skort"><strong>탁구 치마 (이너내장) 전체</strong><span class="sub-price">2종</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-SKT-01">스핀 플리츠 이너쇼츠 스코트<span class="sub-price">68,000원</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-SKT-02">페더 A라인 랩 스코트<span class="sub-price">64,000원</span></button></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="mega-col-title">트레이닝복 · 자켓 · 후리스 (3종)</h4>
+                  <ul class="mega-links">
+                    <li><button class="mega-link" data-nav-filter="outerwear_group"><strong>트레이닝·아우터 전체</strong><span class="sub-price">3종</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-TRK-01">아레나 프로 웜업 트랙수트<span class="sub-price">169,000원</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-OUT-01">윈드실드 우븐 후드 자켓<span class="sub-price">119,000원</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-OUT-02">써멀 보아 하이브리드 후리스<span class="sub-price">129,000원</span></button></li>
+                  </ul>
+                </div>
+                <div class="mega-feature-card" data-open-sku="AST-TOP-01">
+                  <div class="mega-feature-img contain">
+                    <img src="assets/img/ast-top-01-lineup.webp" alt="AST-TOP-01 4컬러 라인업" />
+                  </div>
+                  <div class="mega-feature-body">
+                    <div class="mega-feature-tag">2026/27 SIGNATURE</div>
+                    <h5 class="mega-feature-title">화이트·베이지 0% 브라이트 코트 4색</h5>
+                    <p class="mega-feature-desc">전 상의 5종 × 4컬러 총 20컬러웨이 · Unisex 85~115 즉시 확인 →</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- MEGA 2: 탁구화 -->
+          <li class="nav-item has-mega" data-mega="shoes">
+            <button type="button" class="nav-trigger" data-nav-filter="shoes">
+              탁구화
+              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="mega-panel">
+              <div class="container mega-grid cols-3">
+                <div>
+                  <h4 class="mega-col-title">PRO TOUR 탁구화 라인업 (2종)</h4>
+                  <ul class="mega-links">
+                    <li><button class="mega-link" data-nav-filter="shoes"><strong>탁구화 전체 보기</strong><span class="sub-price">2종</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-SHO-01">스피드윙 다이얼 프로 (265g)<span class="sub-price">165,000원</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-SHO-02">에어로블레이드 투어 레이스 (228g)<span class="sub-price">142,000원</span></button></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="mega-col-title">핵심 퍼포먼스 기술</h4>
+                  <ul class="mega-links">
+                    <li><button class="mega-link" data-open-sku="AST-SHO-01">1mm 미세조절 와이어 다이얼<span class="sub-price">AST-SHO-01</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-SHO-01">천연 생고무 HEXA-GRIP 아웃솔<span class="sub-price">논슬립</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-SHO-02">3K 카본 토션 생크 · 초경량 228g<span class="sub-price">AST-SHO-02</span></button></li>
+                  </ul>
+                </div>
+                <div class="mega-feature-card" data-open-sku="AST-SHO-01">
+                  <div class="mega-feature-img contain">
+                    <img src="assets/img/ast-sho-01.webp" alt="스피드윙 다이얼 프로" />
+                  </div>
+                  <div class="mega-feature-body">
+                    <div class="mega-feature-tag">BEST SELLER · 3 COLORWAYS</div>
+                    <h5 class="mega-feature-title">스피드윙 다이얼 프로 (230~290mm)</h5>
+                    <p class="mega-feature-desc">신규 카본블랙 + 시그니처 화이트 볼트/코랄 컬러 비교하기 →</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- MEGA 3: 가방·케이스 -->
+          <li class="nav-item has-mega" data-mega="bags">
+            <button type="button" class="nav-trigger" data-nav-filter="gear_group">
+              가방·케이스
+              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="mega-panel">
+              <div class="container mega-grid">
+                <div>
+                  <h4 class="mega-col-title">백팩 · 크로스백 (4종)</h4>
+                  <ul class="mega-links">
+                    <li><button class="mega-link" data-nav-filter="backpack"><strong>백팩 전체</strong><span class="sub-price">2종</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-BAG-01">프로 투어 35L 스퀘어 라커 백팩<span class="sub-price">135,000원</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-BAG-02">클럽 데일리 26L 스트림라인 백팩<span class="sub-price">95,000원</span></button></li>
+                    <li><button class="mega-link" data-nav-filter="crossbag"><strong>크로스백 전체</strong><span class="sub-price">2종</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-CRB-01">코트 컴팩트 메신저 (15L)<span class="sub-price">76,000원</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-CRB-02">펄스 액티브 슬링 (8.5L)<span class="sub-price">58,000원</span></button></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="mega-col-title">플라스틱 4각 하드케이스 (4종)</h4>
+                  <ul class="mega-links">
+                    <li><button class="mega-link" data-nav-filter="hardcase"><strong>4각 하드케이스 전체</strong><span class="sub-price">4종</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-HDC-01">펄스 웨이브 — 카본 블랙<span class="sub-price">39,000원</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-HDC-02">펄스 웨이브 — 사파이어 바이올렛<span class="sub-price">39,000원</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-HDC-03">사이버 그리드 — 에메랄드 틸<span class="sub-price">36,000원</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-HDC-04">스핀 컨투어 — 크림슨 마그마<span class="sub-price">36,000원</span></button></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="mega-col-title">조롱박 천케이스 (4종)</h4>
+                  <ul class="mega-links">
+                    <li><button class="mega-link" data-nav-filter="softcase"><strong>조롱박 천케이스 전체</strong><span class="sub-price">4종</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-SFC-01">이클립스 사선포켓 — 에메랄드<span class="sub-price">32,000원</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-SFC-02">어쿠스틱 퀼트 — 인디고&시안<span class="sub-price">32,000원</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-SFC-03">네온 프리즘 — 옵시디언&바이올렛<span class="sub-price">26,000원</span></button></li>
+                    <li><button class="mega-link" data-open-sku="AST-SFC-04">트리플 아크 — 네이비·버건디<span class="sub-price">26,000원</span></button></li>
+                  </ul>
+                </div>
+                <div class="mega-feature-card" data-open-sku="AST-BAG-01">
+                  <div class="mega-feature-img contain">
+                    <img src="assets/img/ast-bag-01.webp" alt="프로 투어 35L 백팩" />
+                  </div>
+                  <div class="mega-feature-body">
+                    <div class="mega-feature-tag">대회 시상품 25~35% 특가</div>
+                    <h5 class="mega-feature-title">가방 · 케이스 12종 풀라인업</h5>
+                    <p class="mega-feature-desc">하단 신발 개러지 백팩부터 30·50·100개 협회장기 시상품까지 →</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- MEGA 4: 라켓·러버 큐레이션 -->
+          <li class="nav-item has-mega" data-mega="racket">
+            <button type="button" class="nav-trigger" data-scroll="curationSection">
+              라켓·러버 큐레이션
+              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="mega-panel">
+              <div class="container mega-grid cols-3">
+                <div>
+                  <h4 class="mega-col-title">레벨별 추천 세팅</h4>
+                  <ul class="mega-links">
+                    <li><button class="mega-link" data-scroll="curationSection">LV.1 입문 · 레슨 (5겹 순목 컨트롤)<span class="sub-price">마루 Sensitive</span></button></li>
+                    <li><button class="mega-link" data-scroll="curationSection">LV.2 중급 · 동호회 (이너카본 밸런스)<span class="sub-price">5~3부 추천</span></button></li>
+                    <li><button class="mega-link" data-scroll="curationSection">LV.3 상급 · 토너먼트 (아우터카본)<span class="sub-price">선수·상위부</span></button></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="mega-col-title">함께 쓰는 용품 바로가기</h4>
+                  <ul class="mega-links">
+                    <li><button class="mega-link" data-nav-filter="hardcase">라켓 보호 4각 하드케이스<span class="sub-price">36,000원~</span></button></li>
+                    <li><button class="mega-link" data-nav-filter="softcase">가벼운 조롱박 천케이스<span class="sub-price">26,000원~</span></button></li>
+                    <li><button class="mega-link" data-nav-filter="shoes">풋워크 강화 탁구화<span class="sub-price">142,000원~</span></button></li>
+                  </ul>
+                </div>
+                <div class="mega-feature-card" data-scroll="curationSection">
+                  <div class="mega-feature-img">
+                    <img src="assets/img/blade-maru-pair.webp" alt="애즈트리 마루 Sensitive 블레이드" />
+                  </div>
+                  <div class="mega-feature-body">
+                    <div class="mega-feature-tag">ASTREE BLADE</div>
+                    <h5 class="mega-feature-title">애즈트리 마루 Sensitive</h5>
+                    <p class="mega-feature-desc">부드러운 감각과 정확한 컨트롤 — 레벨별 추천 가이드 보기 →</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <button type="button" class="nav-trigger" data-scroll="clubSection">
+              클럽 단체복 (8벌↑) <span class="nav-pill-hot">무료마킹</span>
+            </button>
+          </li>
+
+          <li class="nav-item">
+            <button type="button" class="nav-trigger" data-scroll="specSection">26/27 전제품 스펙표</button>
+          </li>
+
+          <li class="nav-right-info">
+            <span>카테고리에 마우스를 올리면 세부 메뉴가 펼쳐집니다</span>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section (Bright Official Sports Store) -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-content">
+            <span class="hero-eyebrow">2026 / 27 MASTER COLLECTION</span>
+            <h1 class="hero-title">
+              코트를 밝히는<br /><span class="accent">랠리의 파동</span>, 애즈트리
+            </h1>
+            <p class="hero-desc">
+              화이트·베이지 0% 브라이트 코트 컬러 시스템. 경기복·탁구화·라커 백팩·하드케이스까지
+              <strong>26종 공식 마스터 라인업</strong>을 한눈에 찾고 바로 비교하세요.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn-primary" data-nav-filter="all">
+                전체 26종 라인업 보기
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+              <button type="button" class="btn-outline" data-scroll="clubSection">
+                클럽 단체복 8벌↑ 견적 계산
+              </button>
+            </div>
+            <div class="hero-kpis">
+              <div>
+                <div class="kpi-val">26 SKUs</div>
+                <div class="kpi-lbl">10개 카테고리 · 45+ 컬러</div>
+              </div>
+              <div>
+                <div class="kpi-val">8벌↑ 0원</div>
+                <div class="kpi-lbl">등판 2단 마킹 무상 지원</div>
+              </div>
+              <div>
+                <div class="kpi-val">1벌 리오더</div>
+                <div class="kpi-lbl">신입회원 상시 최초할인가</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img src="assets/img/hero-cover.webp" alt="애즈트리 2026/27 프로 저지 착용 선수 화보" />
+            <div class="hero-photo-caption">
+              <div>
+                <div class="hero-cap-left">화보 착용: AST-TOP-01 시그니처 5-BAR 프로 저지</div>
+                <div class="hero-cap-sub">아쿠아 시안 · 코랄 핑크 + AST-SKT-01 스핀 플리츠 스코트</div>
+              </div>
+              <button type="button" class="hero-cap-btn" data-open-sku="AST-TOP-01">착용상품 보기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Category Icon Bar (A1: Immediate Product Access) -->
+    <section class="quick-cat-section" aria-label="빠른 카테고리 바로가기">
+      <div class="container">
+        <div class="section-eyebrow-row">
+          <div>
+            <h2 class="section-title">카테고리 바로가기</h2>
+            <p class="section-sub">원하는 품목을 누르면 아래 공식 스토어 상품 목록으로 바로 이동합니다</p>
+          </div>
+        </div>
+        <div class="quick-grid" id="quickCatGrid"></div>
+      </div>
+    </section>
+
+    <!-- Main Interactive 26-SKU Product Catalog -->
+    <section class="catalog-section" id="catalogSection">
+      <div class="container">
+        <div class="section-eyebrow-row">
+          <div>
+            <h2 class="section-title" id="catalogHeading">2026/27 전제품 공식 라인업</h2>
+            <p class="section-sub">컬러 원형 칩을 누르면 카드에서 바로 색상이 바뀝니다 · 클릭 시 상세 스펙 & 실측 사이즈표 확인</p>
+          </div>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="cat-tabs" id="catTabs"></div>
+          <div class="filter-subrow">
+            <div class="grade-pills" id="gradePills">
+              <button type="button" class="grade-pill active" data-grade="all">전체 등급</button>
+              <button type="button" class="grade-pill" data-grade="PRO TOUR">PRO TOUR</button>
+              <button type="button" class="grade-pill" data-grade="CLUB CORE">CLUB CORE</button>
+              <button type="button" class="grade-pill" data-grade="COURT LIFE">COURT LIFE</button>
+            </div>
+            <div class="sort-right">
+              <span class="result-count" id="resultCount">총 <strong>26</strong>개 상품</span>
+              <select class="sort-select" id="sortSelect" aria-label="상품 정렬">
+                <option value="catalog">카달록 기본순</option>
+                <option value="popular">인기 베스트순</option>
+                <option value="price-asc">낮은 가격순</option>
+                <option value="price-desc">높은 가격순</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Racket & Rubber Level Curation Section -->
+    <section class="curation-section" id="curationSection">
+      <div class="container">
+        <div class="section-eyebrow-row">
+          <div>
+            <h2 class="section-title">라켓 · 용품 레벨별 큐레이션</h2>
+            <p class="section-sub">애즈트리 자체 블레이드(마루 Sensitive)와 수준별 최적 기어 매칭 안내</p>
+          </div>
+        </div>
+        <div class="curation-grid" id="curationGrid"></div>
+      </div>
+    </section>
+
+    <!-- AST-TEAM STUDIO: Real Catalog Club Bulk Program & Quote Calculator -->
+    <section class="club-section" id="clubSection">
+      <div class="container">
+        <div class="section-eyebrow-row">
+          <div>
+            <h2 class="section-title">AST-TEAM STUDIO · 클럽 단체복 & 시상품 견적</h2>
+            <p class="section-sub">2026/27 마스터 카달록 공식 단체 정책 그대로 — 인원수와 구성을 고르면 즉시 견적이 계산됩니다</p>
+          </div>
+        </div>
+
+        <div class="club-layout">
+          <div class="club-packages">
+            <div class="pkg-card active" data-pkg="starter">
+              <div class="pkg-top">
+                <span class="pkg-name">CLUB 스타터 2종 세트 (상의 + 쇼츠/스코트)</span>
+                <span class="pkg-discount">15% 할인</span>
+              </div>
+              <p class="pkg-desc">동호회 주력 단체 구성 · 8벌 이상 주문 시 등판 2단 마킹 무상 적용</p>
+            </div>
+            <div class="pkg-card" data-pkg="pro3">
+              <div class="pkg-top">
+                <span class="pkg-name">PRO TOUR 토너먼트 3종 세트 (상의 + 하의 + 4각 하드케이스)</span>
+                <span class="pkg-discount">18% 할인 + UV각인</span>
+              </div>
+              <p class="pkg-desc">대회 출전 풀장비 세트 · 4각 하드케이스 UV 이니셜 각인 서비스 포함</p>
+            </div>
+            <div class="pkg-card" data-pkg="single">
+              <div class="pkg-top">
+                <span class="pkg-name">상의 단독 단체복 (8벌 이상)</span>
+                <span class="pkg-discount">10%↓ + 무료마킹</span>
+              </div>
+              <p class="pkg-desc">부담 없이 상의만 맞추는 실속 단체복 · 신입회원 1벌 리오더 상시 동일가</p>
+            </div>
+            <div class="pkg-card" data-pkg="prize">
+              <div class="pkg-top">
+                <span class="pkg-name">오픈대회 · 협회장기 시상품 패키지 (30 / 50 / 100개)</span>
+                <span class="pkg-discount">25~35% 특가</span>
+              </div>
+              <p class="pkg-desc">4각 하드케이스 · 조롱박 천케이스 · 크로스백 대량 특가 (시안 확정 후 4~5영업일 출고)</p>
+            </div>
+
+            <div class="club-promise-box">
+              <h4>AST-TEAM STUDIO 공식 3대 약속</h4>
+              <ul>
+                <li><strong>8벌 이상 등판 2단 마킹 무상:</strong> 지역명 + 클럽명(또는 성함) 무료 인쇄</li>
+                <li><strong>신입 회원 1벌 리오더 보장:</strong> 클럽 마킹 데이터 영구 보관 · 추후 1벌만 추가해도 최초 단체 할인가 적용</li>
+                <li><strong>빠른 출고 & 교차 사이즈:</strong> 시안 확정 후 영업일 4~5일 출고 · 남녀 혼성/상하 교차 사이즈 자유 구성</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="quote-box">
+            <h3>실시간 단체 견적 계산기</h3>
+            <p class="quote-sub">원하는 품목과 수량을 선택하면 예상 단가와 할인액을 바로 확인할 수 있습니다.</p>
+
+            <div class="form-grid">
+              <div class="form-group full" id="qTopWrap">
+                <label for="qTopSelect">상의 모델 선택</label>
+                <select id="qTopSelect" class="form-control"></select>
+              </div>
+              <div class="form-group" id="qBottomWrap">
+                <label for="qBottomSelect">하의 / 스코트 선택</label>
+                <select id="qBottomSelect" class="form-control"></select>
+              </div>
+              <div class="form-group" id="qCaseWrap">
+                <label for="qCaseSelect">케이스 / 시상품 선택</label>
+                <select id="qCaseSelect" class="form-control"></select>
+              </div>
+              <div class="form-group full">
+                <label for="qQtyRange">주문 수량 (벌 / 개)</label>
+                <div class="qty-row">
+                  <input type="range" id="qQtyRange" min="1" max="100" value="12" />
+                  <span class="qty-pill" id="qQtyDisplay">12명</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="quote-summary" id="quoteSummary"></div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn-primary" id="copyQuoteBtn" style="flex:1;">
+                카톡·네이버톡톡 문의용 견적서 복사
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete 26-SKU Spec Matrix & Official p.16 Size Guide -->
+    <section class="spec-section" id="specSection">
+      <div class="container">
+        <div class="section-eyebrow-row">
+          <div>
+            <h2 class="section-title">26/27 전제품 마스터 스펙표 & 공식 사이즈 가이드</h2>
+            <p class="section-sub">임직원·거래처·클럽 총무님이 전 품목 가격과 실측 사이즈를 한 번에 대조할 수 있는 공식 기준표</p>
+          </div>
+        </div>
+        <div class="spec-tabs" id="specTabs">
+          <button type="button" class="spec-tab active" data-spec-tab="all26">전제품 26종 일람표</button>
+          <button type="button" class="spec-tab" data-spec-tab="unisex_top">상의·아우터 사이즈</button>
+          <button type="button" class="spec-tab" data-spec-tab="unisex_bottom">반바지 사이즈</button>
+          <button type="button" class="spec-tab" data-spec-tab="women_skort">여성 스코트 사이즈</button>
+          <button type="button" class="spec-tab" data-spec-tab="shoes">탁구화 사이즈</button>
+        </div>
+        <div class="table-wrap" id="specTableContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <svg viewBox="0 0 184 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:28px;margin-bottom:12px;">
+            <rect x="2" y="11" width="5.2" height="18.2" rx="2.6" fill="#00AEEF"/>
+            <rect x="10.2" y="7.2" width="5.2" height="25.6" rx="2.6" fill="#38BDF8"/>
+            <rect x="18.4" y="4" width="5.2" height="32" rx="2.6" fill="#FFFFFF"/>
+            <rect x="26.6" y="7.2" width="5.2" height="25.6" rx="2.6" fill="#38BDF8"/>
+            <rect x="34.8" y="11" width="5.2" height="18.2" rx="2.6" fill="#00AEEF"/>
+            <text x="50" y="29" fill="#FFFFFF" font-family="Pretendard Variable, Pretendard, Inter, sans-serif" font-size="27" font-weight="900" letter-spacing="-0.8">astree</text>
+          </svg>
+          <p style="margin:0 0 8px;line-height:1.6;">
+            FEEL THE PULSE, LIGHT UP THE COURT.<br />
+            애즈트리 2026/27 공식 브랜드 스토어 리뉴얼 가상 시안입니다.
+          </p>
+          <p style="margin:0;color:#64748b;font-size:12px;">
+            실제 결제 및 주문 처리는 네이버 스마트스토어(smartstore.naver.com/astree) 및 공식 채널과 연동됩니다.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>카테고리</h4>
+          <ul>
+            <li><a href="#catalogSection" data-nav-filter="top">탁구 상의 (5종 · 20컬러)</a></li>
+            <li><a href="#catalogSection" data-nav-filter="shorts">반바지 · 탁구 치마 (4종)</a></li>
+            <li><a href="#catalogSection" data-nav-filter="shoes">프로 투어 탁구화 (2종)</a></li>
+            <li><a href="#catalogSection" data-nav-filter="gear_group">백팩 · 크로스백 · 케이스 (12종)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>클럽 · 대량주문</h4>
+          <ul>
+            <li><a href="#clubSection">AST-TEAM STUDIO 단체복 견적</a></li>
+            <li><a href="#clubSection">8벌↑ 등판 2단 무료마킹</a></li>
+            <li><a href="#clubSection">오픈대회 시상품 30~100개 특가</a></li>
+            <li><a href="#specSection">26/27 공식 사이즈 가이드</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>고객센터 · 채널</h4>
+          <ul>
+            <li>네이버 스마트스토어: smartstore.naver.com/astree</li>
+            <li>공식 플랫폼: astree.co.kr</li>
+            <li>평일 10:00 ~ 18:00 (점심 12:30~13:30)</li>
+            <li>시안 확정 후 영업일 4~5일 출고</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ASTREE. All rights reserved. (2026/27 Master Catalog Edition)</span>
+        <span>Bright Official Sports Store Renewal Prototype</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div class="backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="닫기">&times;</button>
+      <div class="modal-left">
+        <div class="modal-main-img">
+          <img id="modalMainImg" src="" alt="" />
+        </div>
+        <div class="modal-thumbs" id="modalThumbs"></div>
+      </div>
+      <div class="modal-right">
+        <div class="modal-sku-row">
+          <span class="grade-tag" id="modalGrade"></span>
+          <span class="sku-tag" id="modalSku"></span>
+          <span class="card-cat" id="modalCat"></span>
+        </div>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <div class="modal-en" id="modalEn"></div>
+        <div class="modal-price" id="modalPrice"></div>
+
+        <div>
+          <div class="modal-opt-label">컬러 선택: <span id="modalColorName" style="color:#0284c7;"></span></div>
+          <div class="swatch-row" id="modalSwatches"></div>
+        </div>
+
+        <div>
+          <div class="modal-opt-label" style="display:flex;justify-content:space-between;align-items:center;">
+            <span>사이즈 선택</span>
+            <button type="button" id="modalSizeGuideBtn" style="border:none;background:transparent;color:#0284c7;font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline;">실측 사이즈표 보기</button>
+          </div>
+          <div class="size-grid" id="modalSizes"></div>
+        </div>
+
+        <div id="modalInlineSizeTable" style="display:none;margin-top:4px;"></div>
+
+        <div>
+          <div class="modal-opt-label">소재 & 핵심 특장점</div>
+          <p id="modalFabric" style="font-size:12.5px;color:#334155;background:#f8fafc;padding:8px 10px;border-radius:8px;margin:0 0 8px;border:1px solid #e2e8f0;"></p>
+          <ul class="modal-features" id="modalFeatures"></ul>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="modalClubBtn">단체복 견적에 담기</button>
+          <button type="button" class="btn-primary" id="modalAddCartBtn">장바구니 담기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop">
+    <aside class="cart-drawer" aria-label="장바구니">
+      <div class="drawer-header">
+        <h3>장바구니 (<span id="drawerCount">0</span>)</h3>
+        <button type="button" class="modal-close" style="position:static;" id="cartCloseBtn" aria-label="닫기">&times;</button>
+      </div>
+      <div class="ship-bar" id="shipBar"></div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="drawer-footer">
+        <div class="q-line"><span>상품 합계</span><strong id="cartSubtotal">0원</strong></div>
+        <div class="q-line"><span>배송비 (5만원↑ 무료)</span><strong id="cartShipping">0원</strong></div>
+        <div class="q-total" style="margin-bottom:14px;">
+          <span class="q-total-lbl">총 결제 예상금액</span>
+          <span class="q-total-val" style="font-size:22px;" id="cartTotal">0원</span>
+        </div>
+        <button type="button" class="btn-primary" id="checkoutDemoBtn" style="width:100%;">
+          네이버페이 · 스마트스토어 가상 주문 체험
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;">
+        <strong style="font-size:16px;color:#0b172a;">astree 전체 메뉴</strong>
+        <button type="button" class="modal-close" style="position:static;" id="mobileMenuClose">&times;</button>
+      </div>
+      <div id="mobileMenuBody" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
